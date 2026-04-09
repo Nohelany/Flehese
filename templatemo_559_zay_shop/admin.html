@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>FLEHESE - Panel Administrador</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" href="assets/img/apple-icon.png">
+    <link rel="icon" type="image/png" href="assets/img/fleheselogopng.png">
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/templatemo.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+</head>
+
+<body class="admin-dashboard-body">
+
+    <nav class="navbar navbar-expand-lg navbar-light shadow admin-navbar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand logo h1 align-self-center d-flex align-items-center" href="index.html">
+                <img src="assets/img/fleheselogopng.png" alt="Logo Flehese" class="logo-img">
+                <span>FLEHESE</span>
+            </a>
+
+            <div class="d-flex align-items-center gap-3">
+                <span class="admin-user-badge">Administrador</span>
+                <a href="login.html" class="btn admin-btn-outline">Cerrar sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="admin-hero">
+        <div class="container">
+            <div class="row align-items-center py-4">
+                <div class="col-md-8">
+                    <h1 class="admin-hero-title">Panel de Administración</h1>
+                    <p class="admin-hero-text mb-0">
+                        Gestiona inventario, pedidos y cotizaciones desde un solo lugar.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-dashboard-section py-5">
+        <div class="container">
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-6 col-xl-3">
+                    <div class="admin-stat-card">
+                        <h5>Productos</h5>
+                        <p class="admin-stat-number">9</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="admin-stat-card">
+                        <h5>Pedidos</h5>
+                        <p class="admin-stat-number">4</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="admin-stat-card">
+                        <h5>Cotizaciones</h5>
+                        <p class="admin-stat-number">6</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="admin-stat-card">
+                        <h5>Stock bajo</h5>
+                        <p class="admin-stat-number text-warning">2</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="admin-panel-card">
+                        <h3 class="admin-panel-title mb-3">Inventario de productos</h3>
+
+                        <div class="table-responsive">
+                            <table class="table admin-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Categoría</th>
+                                        <th>Stock actual</th>
+                                        <th>Nuevo stock</th>
+                                        <th>Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Fleje acero 430</td>
+                                        <td>Flejes</td>
+                                        <td>12</td>
+                                        <td><input type="number" class="form-control admin-stock-input" placeholder="Nuevo stock"></td>
+                                        <td><button class="btn admin-btn-primary btn-sm">Guardar</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Hebilla acero 304</td>
+                                        <td>Hebillas</td>
+                                        <td>5</td>
+                                        <td><input type="number" class="form-control admin-stock-input" placeholder="Nuevo stock"></td>
+                                        <td><button class="btn admin-btn-primary btn-sm">Guardar</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fleje acero 316</td>
+                                        <td>Flejes</td>
+                                        <td>2</td>
+                                        <td><input type="number" class="form-control admin-stock-input" placeholder="Nuevo stock"></td>
+                                        <td><button class="btn admin-btn-primary btn-sm">Guardar</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="admin-panel-card mb-4">
+                        <h3 class="admin-panel-title">Pedidos recientes</h3>
+
+                        <div class="admin-list-item">
+                            <div>
+                                <strong>Pedido #001</strong>
+                                <p class="mb-0">Cliente: Juan Pérez</p>
+                            </div>
+                            <span class="admin-status pending">Pendiente</span>
+                        </div>
+
+                        <div class="admin-list-item">
+                            <div>
+                                <strong>Pedido #002</strong>
+                                <p class="mb-0">Cliente: María López</p>
+                            </div>
+                            <span class="admin-status paid">Pagado</span>
+                        </div>
+                    </div>
+
+                    <div class="admin-panel-card">
+                        <h3 class="admin-panel-title">Cotizaciones recientes</h3>
+
+                        <div class="admin-list-item">
+                            <div>
+                                <strong>Cotización #C-001</strong>
+                                <p class="mb-0">Fleje acero 304</p>
+                            </div>
+                            <span class="admin-status sent">Enviada</span>
+                        </div>
+
+                        <div class="admin-list-item">
+                            <div>
+                                <strong>Cotización #C-002</strong>
+                                <p class="mb-0">Hebilla acero 430</p>
+                            </div>
+                            <span class="admin-status draft">Pendiente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="assets/js/jquery-1.11.0.min.js"></script>
+    <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/templatemo.js"></script>
+    <script src="assets/js/custom.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>FLEHESE - Login Administrador</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="apple-touch-icon" href="assets/img/apple-icon.png">
+    <link rel="icon" type="image/png" href="assets/img/fleheselogopng.png">
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/templatemo.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+</head>
+
+<body class="admin-login-body">
+
+    <nav class="navbar navbar-expand-lg navbar-light shadow">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand logo h1 align-self-center d-flex align-items-center" href="index.html">
+                <img src="assets/img/fleheselogopng.png" alt="Logo Flehese" class="logo-img">
+                <span>FLEHESE</span>
+            </a>
+        </div>
+    </nav>
+
+    <section class="admin-login-section">
+        <div class="container">
+            <div class="row justify-content-center align-items-center min-vh-100">
+                <div class="col-lg-5 col-md-7">
+                    <div class="card admin-login-card">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-4">
+                                <h1 class="admin-login-title">Acceso Administrador</h1>
+                                <p class="admin-login-subtitle">
+                                    Inicia sesión para gestionar inventario, pedidos y cotizaciones.
+                                </p>
+                            </div>
+
+                            <form id="admin-login-form">
+                                <div class="mb-3">
+                                    <label class="form-label">Usuario o correo</label>
+                                    <input type="text" class="form-control admin-input" id="admin-user" placeholder="Ingresa tu usuario" required>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label">Contraseña</label>
+                                    <input type="password" class="form-control admin-input" id="admin-password" placeholder="Ingresa tu contraseña" required>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn admin-btn-primary">Entrar al panel</button>
+                                </div>
+
+                                <div id="login-message" class="mt-3 text-center small"></div>
+                            </form>
+
+                            <div class="text-center mt-4">
+                                <a href="index.html" class="admin-back-link">
+                                    <i class="fas fa-arrow-left me-2"></i>Volver al sitio
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="assets/js/jquery-1.11.0.min.js"></script>
+    <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/templatemo.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/login.js"></script>
+</body>
+</html>

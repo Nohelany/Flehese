@@ -681,3 +681,183 @@ body, ul, li, p, a, label, input, div {
     color: #fff;
 }
 
+/*
+   LOGIN Y ADMIN FLEHESE
+*/
+
+.admin-login-body,
+.admin-dashboard-body {
+    background-color: #f7f9fc;
+}
+
+.admin-login-section {
+    background: linear-gradient(135deg, #f7f9fc 0%, #eef4fb 100%);
+}
+
+.admin-login-card,
+.admin-panel-card,
+.admin-stat-card {
+    background: #ffffff;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.admin-login-title,
+.admin-panel-title,
+.admin-hero-title {
+    color: #1f4e8c;
+    font-weight: 700;
+}
+
+.admin-login-subtitle,
+.admin-hero-text {
+    color: #5f6f86;
+}
+
+.admin-input,
+.admin-stock-input {
+    border-radius: 12px;
+    min-height: 48px;
+    border: 1px solid #d7deea;
+    box-shadow: none;
+}
+
+.admin-input:focus,
+.admin-stock-input:focus {
+    border-color: #2c6bb8;
+    box-shadow: 0 0 0 0.2rem rgba(44, 107, 184, 0.15);
+}
+
+.admin-btn-primary {
+    background-color: #1f4e8c;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px 18px;
+}
+
+.admin-btn-primary:hover {
+    background-color: #163a68;
+    color: #fff;
+}
+
+.admin-btn-outline {
+    background-color: transparent;
+    color: #f28c28;
+    border: 2px solid #f28c28;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 8px 16px;
+}
+
+.admin-btn-outline:hover {
+    background-color: #f28c28;
+    color: #fff;
+}
+
+.admin-back-link {
+    color: #1f4e8c;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.admin-back-link:hover {
+    color: #f28c28;
+}
+
+.admin-navbar {
+    background-color: #ffffff;
+}
+
+.admin-hero {
+    background: linear-gradient(135deg, #1f4e8c 0%, #2c6bb8 100%);
+    color: #fff;
+}
+
+.admin-hero-title,
+.admin-hero-text {
+    color: #fff;
+}
+
+.admin-user-badge {
+    background-color: #f28c28;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.admin-stat-card {
+    padding: 1.5rem;
+}
+
+.admin-stat-card h5 {
+    color: #5f6f86;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.admin-stat-number {
+    color: #1f4e8c;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.admin-panel-card {
+    padding: 1.5rem;
+}
+
+.admin-table thead th {
+    color: #1f4e8c;
+    font-weight: 700;
+    border-bottom: 2px solid #e5edf7;
+}
+
+.admin-stock-input {
+    max-width: 120px;
+}
+
+.admin-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.admin-list-item:last-child {
+    border-bottom: none;
+}
+
+.admin-status {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-status.pending {
+    background-color: #fff4e5;
+    color: #d9822b;
+}
+
+.admin-status.paid {
+    background-color: #e9f8ef;
+    color: #1b8f4d;
+}
+
+.admin-status.sent {
+    background-color: #eaf2ff;
+    color: #2c6bb8;
+}
+
+.admin-status.draft {
+    background-color: #f1f3f6;
+    color: #6c7a8c;
+}
