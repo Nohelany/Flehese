@@ -85,71 +85,124 @@ https://templatemo.com/tm-559-zay-shop
             </form>
         </div>
     </div>
-
-
-
+    <!-- Banner Cotizador -->
     <section class="bg-success py-5">
         <div class="container">
-            <div class="row align-items-center py-5">
-                <div class="col-md-8 text-white">
-                    <h1>About Us</h1>
-                    <p>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-                        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-                        quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            <div class="row align-items-center py-4">
+                <div class="col-md-7 text-white">
+                    <h1 class="fw-bold">Cotizador FLEHESE</h1>
+                    <p class="mb-0">
+                        Calcula el costo estimado de tu pedido de flejes o hebillas,
+                        descarga tu cotización en PDF y continúa con tu pedido.
                     </p>
                 </div>
-                <div class="col-md-4">
-                    <img src="assets/img/about-hero.svg" alt="About Hero">
+                <div class="col-md-5 text-center mt-4 mt-md-0">
+                    <img src="assets/img/about-hero.svg" alt="Cotizador FLEHESE" class="img-fluid" style="max-height: 220px;">
                 </div>
             </div>
         </div>
     </section>
-    <!-- Close Banner -->
 
-    <!-- Start Section -->
+    <!-- Sección Cotizador -->
     <section class="container py-5">
-        <div class="row text-center pt-5 pb-3">
-            <div class="col-lg-6 m-auto">
-                <h1 class="h1">Our Services</h1>
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-                    Lorem ipsum dolor sit amet.
-                </p>
-            </div>
-        </div>
-        <div class="row">
+        <div class="row g-4">
+            
+            <!-- Formulario -->
+            <div class="col-lg-7">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4">
+                        <h2 class="h3 mb-4">Solicita tu cotización</h2>
 
-            <div class="col-md-6 col-lg-3 pb-5">
-                <div class="h-100 py-5 services-icon-wap shadow">
-                    <div class="h1 text-success text-center"><i class="fa fa-truck fa-lg"></i></div>
-                    <h2 class="h5 mt-4 text-center">Delivery Services</h2>
+                        <form id="quote-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nombre completo</label>
+                                    <input type="text" class="form-control" id="customer-name" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Correo electrónico</label>
+                                    <input type="email" class="form-control" id="customer-email" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Tipo de producto</label>
+                                    <select class="form-control" id="product-type" required>
+                                        <option value="">Selecciona</option>
+                                        <option value="fleje">Fleje</option>
+                                        <option value="hebilla">Hebilla</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Tipo de acero</label>
+                                    <select class="form-control" id="steel-type" required>
+                                        <option value="">Selecciona</option>
+                                        <option value="430">430</option>
+                                        <option value="304">304</option>
+                                        <option value="201">201</option>
+                                        <option value="316">316</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6" id="caliber-group">
+                                    <label class="form-label">Calibre</label>
+                                    <input type="text" class="form-control" id="caliber" placeholder="Ej. 26">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Medida</label>
+                                    <input type="text" class="form-control" id="measure" placeholder="Ej. 3/4, 1/2, 1 1/4" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Tipo de venta</label>
+                                    <select class="form-control" id="sale-type" required>
+                                        <option value="">Selecciona</option>
+                                        <option value="pieza">Por piezas</option>
+                                        <option value="kg">Por kilogramos</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Cantidad</label>
+                                    <input type="number" min="1" class="form-control" id="quantity" required>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">Notas adicionales</label>
+                                    <textarea class="form-control" id="notes" rows="3" placeholder="Escribe cualquier detalle adicional de tu pedido..."></textarea>
+                                </div>
+
+                                <div class="col-12 d-flex flex-wrap gap-2 mt-3">
+                                    <button type="button" class="btn btn-success" id="calculate-btn">Calcular cotización</button>
+                                    <button type="button" class="btn quote-btn-outline" id="download-pdf-btn">Descargar PDF</button>
+                                    <button type="button" class="btn btn-dark" id="pay-btn">Pagar</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-3 pb-5">
-                <div class="h-100 py-5 services-icon-wap shadow">
-                    <div class="h1 text-success text-center"><i class="fas fa-exchange-alt"></i></div>
-                    <h2 class="h5 mt-4 text-center">Shipping & Return</h2>
+            <!-- Resumen -->
+            <div class="col-lg-5">
+                <div class="card shadow-sm border-0 rounded-4 h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h4 mb-4">Resumen de cotización</h2>
+
+                        <div id="quote-summary">
+                            <p class="text-muted mb-0">
+                                Completa el formulario y presiona <strong>Calcular cotización</strong>.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="col-md-6 col-lg-3 pb-5">
-                <div class="h-100 py-5 services-icon-wap shadow">
-                    <div class="h1 text-success text-center"><i class="fa fa-percent"></i></div>
-                    <h2 class="h5 mt-4 text-center">Promotion</h2>
-                </div>
-            </div>
-
-            <div class="col-md-6 col-lg-3 pb-5">
-                <div class="h-100 py-5 services-icon-wap shadow">
-                    <div class="h1 text-success text-center"><i class="fa fa-user"></i></div>
-                    <h2 class="h5 mt-4 text-center">24 Hours Service</h2>
-                </div>
-            </div>
         </div>
     </section>
-    <!-- End Section -->
+
 
     <!-- Start Footer -->
     <footer class="bg-dark" id="tempaltemo_footer">
@@ -221,6 +274,8 @@ https://templatemo.com/tm-559-zay-shop
     <script src="assets/js/services/mockService.js"></script>
     <script src="assets/js/services/backendService.js"></script>
     <script src="assets/js/services/api.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="assets/js/cotizador.js"></script>
     <!-- End Script -->
 </body>
 
