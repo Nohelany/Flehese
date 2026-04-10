@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="assets/css/custom.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
     <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 </head>
 
 <body class="admin-dashboard-body">
@@ -26,8 +27,10 @@
             </a>
 
             <div class="d-flex align-items-center gap-3">
-                <span class="admin-user-badge">Administrador</span>
-                <a href="login.html" class="btn admin-btn-outline">Cerrar sesión</a>
+                <span class="admin-user-badge">
+                    Bienvenido, <span id="admin-name">Administrador</span>
+                </span>
+                <button id="logout-btn" class="btn admin-btn-outline">Cerrar sesión</button>
             </div>
         </div>
     </nav>
@@ -38,7 +41,7 @@
                 <div class="col-md-8">
                     <h1 class="admin-hero-title">Panel de Administración</h1>
                     <p class="admin-hero-text mb-0">
-                        Gestiona inventario, pedidos y cotizaciones desde un solo lugar.
+                        Gestiona inventario, cotizaciones y mensajes desde un solo lugar.
                     </p>
                 </div>
             </div>
@@ -52,31 +55,98 @@
                 <div class="col-md-6 col-xl-3">
                     <div class="admin-stat-card">
                         <h5>Productos</h5>
-                        <p class="admin-stat-number">9</p>
+                        <p class="admin-stat-number" id="card-products">0</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-xl-3">
                     <div class="admin-stat-card">
                         <h5>Pedidos</h5>
-                        <p class="admin-stat-number">4</p>
+                        <p class="admin-stat-number" id="card-orders">0</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-xl-3">
                     <div class="admin-stat-card">
                         <h5>Cotizaciones</h5>
-                        <p class="admin-stat-number">6</p>
+                        <p class="admin-stat-number" id="card-quotes">0</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-xl-3">
                     <div class="admin-stat-card">
-                        <h5>Stock bajo</h5>
-                        <p class="admin-stat-number text-warning">2</p>
+                        <h5>Mensajes no leídos</h5>
+                        <p class="admin-stat-number text-warning" id="card-contacts">0</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="admin-stat-card">
+                        <h5>Ventas pagadas</h5>
+                        <p class="admin-stat-number text-success" id="card-sales">$0</p>
                     </div>
                 </div>
             </div>
 
+            <div class="admin-panel-card mb-4">
+                <h3 class="admin-panel-title mb-3">Agregar nuevo producto</h3>
+
+                <form id="create-product-form" enctype="multipart/form-data">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Categoría</label>
+                            <select name="category" class="form-control" required>
+                                <option value="">Selecciona</option>
+                                <option value="industrias-oficinas">Industrias y oficinas</option>
+                                <option value="herramientas">Herramientas</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Subcategoría</label>
+                            <select name="subcategory" class="form-control" required>
+                                <option value="">Selecciona</option>
+                                <option value="embalaje-logistica">Embalaje y logística</option>
+                                <option value="otros">Otros</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Stock</label>
+                            <input type="number" name="stock" min="0" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Precio</label>
+                            <input type="number" name="price" min="0" step="0.01" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Costo</label>
+                            <input type="number" name="cost" min="0" step="0.01" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-9">
+                            <label class="form-label">Descripción</label>
+                            <textarea name="description" class="form-control" rows="3" required></textarea>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Imagen principal</label>
+                            <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" class="form-control" required>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn admin-btn-primary">Agregar producto</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
             <div class="row g-4">
-                <div class="col-lg-7">
+
+                <div class="col-12">
                     <div class="admin-panel-card">
                         <h3 class="admin-panel-title mb-3">Inventario de productos</h3>
 
@@ -84,87 +154,78 @@
                             <table class="table admin-table align-middle">
                                 <thead>
                                     <tr>
+                                        <th>ID</th>
                                         <th>Producto</th>
                                         <th>Categoría</th>
-                                        <th>Stock actual</th>
+                                        <th>Subcategoría</th>
+                                        <th>Stock</th>
+                                        <th>Precio</th>
+                                        <th>Activo</th>
                                         <th>Nuevo stock</th>
-                                        <th>Acción</th>
+                                        <th>Acciones</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Fleje acero 430</td>
-                                        <td>Flejes</td>
-                                        <td>12</td>
-                                        <td><input type="number" class="form-control admin-stock-input" placeholder="Nuevo stock"></td>
-                                        <td><button class="btn admin-btn-primary btn-sm">Guardar</button></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Hebilla acero 304</td>
-                                        <td>Hebillas</td>
-                                        <td>5</td>
-                                        <td><input type="number" class="form-control admin-stock-input" placeholder="Nuevo stock"></td>
-                                        <td><button class="btn admin-btn-primary btn-sm">Guardar</button></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Fleje acero 316</td>
-                                        <td>Flejes</td>
-                                        <td>2</td>
-                                        <td><input type="number" class="form-control admin-stock-input" placeholder="Nuevo stock"></td>
-                                        <td><button class="btn admin-btn-primary btn-sm">Guardar</button></td>
-                                    </tr>
-                                </tbody>
+                                <tbody id="products-table-body"></tbody>
                             </table>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-lg-5">
-                    <div class="admin-panel-card mb-4">
-                        <h3 class="admin-panel-title">Pedidos recientes</h3>
-
-                        <div class="admin-list-item">
-                            <div>
-                                <strong>Pedido #001</strong>
-                                <p class="mb-0">Cliente: Juan Pérez</p>
-                            </div>
-                            <span class="admin-status pending">Pendiente</span>
-                        </div>
-
-                        <div class="admin-list-item">
-                            <div>
-                                <strong>Pedido #002</strong>
-                                <p class="mb-0">Cliente: María López</p>
-                            </div>
-                            <span class="admin-status paid">Pagado</span>
-                        </div>
-                    </div>
-
+                <div class="col-lg-6">
                     <div class="admin-panel-card">
-                        <h3 class="admin-panel-title">Cotizaciones recientes</h3>
+                        <h3 class="admin-panel-title mb-3">Cotizaciones recientes</h3>
 
-                        <div class="admin-list-item">
-                            <div>
-                                <strong>Cotización #C-001</strong>
-                                <p class="mb-0">Fleje acero 304</p>
-                            </div>
-                            <span class="admin-status sent">Enviada</span>
-                        </div>
-
-                        <div class="admin-list-item">
-                            <div>
-                                <strong>Cotización #C-002</strong>
-                                <p class="mb-0">Hebilla acero 430</p>
-                            </div>
-                            <span class="admin-status draft">Pendiente</span>
+                        <div class="table-responsive">
+                            <table class="table admin-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Cliente</th>
+                                        <th>Correo</th>
+                                        <th>Producto</th>
+                                        <th>Estado</th>
+                                        <th>Cambiar</th>
+                                        <th>Fecha</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="quotes-table-body"></tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
+
+                <div class="col-lg-6">
+                    <div class="admin-panel-card">
+                        <h3 class="admin-panel-title mb-3">Mensajes de contacto</h3>
+
+                        <div class="table-responsive">
+                            <table class="table admin-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Correo</th>
+                                        <th>Asunto</th>
+                                        <th>Leído</th>
+                                        <th>Acciones</th>
+                                        <th>Fecha</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="contacts-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
         </div>
     </section>
 
+    <script src="assets/js/services/backendService.js"></script>
+    <script src="assets/js/services/api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="assets/js/admin-panel.js"></script>
     <script src="assets/js/jquery-1.11.0.min.js"></script>
     <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
     <script src="assets/js/bootstrap.bundle.min.js"></script>

@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const downloadPdfBtn = document.getElementById("download-pdf-btn");
   const payBtn = document.getElementById("pay-btn");
   const summary = document.getElementById("quote-summary");
+  const pdfPreview = document.getElementById("quote-pdf-preview");
+  const estimatedTotalInput = document.getElementById("estimated-total");
 
   let lastQuote = null;
 
@@ -43,6 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function calculateQuote() {
     const name = document.getElementById("customer-name").value.trim();
     const email = document.getElementById("customer-email").value.trim();
+    const phone = document.getElementById("customer-phone")?.value?.trim() || "";
     const product = document.getElementById("product-type").value;
     const steel = document.getElementById("steel-type").value;
     const caliber = document.getElementById("caliber").value.trim();
@@ -69,6 +72,7 @@ document.addEventListener("DOMContentLoaded", function () {
     lastQuote = {
       name,
       email,
+      phone,
       product,
       steel,
       caliber: product === "fleje" ? caliber : "No aplica",
@@ -83,7 +87,13 @@ document.addEventListener("DOMContentLoaded", function () {
       date: new Date().toLocaleDateString()
     };
 
+    if (estimatedTotalInput) {
+      estimatedTotalInput.value = total.toFixed(2);
+    }
+
     renderSummary(lastQuote);
+    renderPdfPreview(lastQuote);
+
     return lastQuote;
   }
 
@@ -94,6 +104,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <h5 class="summary-title mb-3">Datos del cliente</h5>
           <p class="mb-1"><strong>Nombre:</strong> ${quote.name}</p>
           <p class="mb-1"><strong>Correo:</strong> ${quote.email}</p>
+          <p class="mb-1"><strong>Teléfono:</strong> ${quote.phone || "No capturado"}</p>
           <p class="mb-0"><strong>Fecha:</strong> ${quote.date}</p>
         </div>
 
@@ -130,9 +141,107 @@ document.addEventListener("DOMContentLoaded", function () {
     `;
   }
 
+  function renderPdfPreview(quote) {
+    if (!pdfPreview) return;
+
+    pdfPreview.innerHTML = `
+      <div style="font-family: Arial, sans-serif; color: #222;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #198754; padding-bottom:12px; margin-bottom:20px;">
+          <div>
+            <h2 style="margin:0; color:#198754;">FLEHESE</h2>
+            <p style="margin:4px 0 0;">Cotización estimada</p>
+          </div>
+          <div style="text-align:right;">
+            <p style="margin:0;"><strong>Fecha:</strong> ${quote.date}</p>
+            <p style="margin:0;"><strong>Cliente:</strong> ${quote.name}</p>
+          </div>
+        </div>
+
+        <h4 style="margin-bottom:10px;">Datos del cliente</h4>
+        <p><strong>Nombre:</strong> ${quote.name}</p>
+        <p><strong>Correo:</strong> ${quote.email}</p>
+        <p><strong>Teléfono:</strong> ${quote.phone || "No capturado"}</p>
+
+        <h4 style="margin:20px 0 10px;">Detalle del producto</h4>
+        <p><strong>Producto:</strong> ${quote.product}</p>
+        <p><strong>Tipo de acero:</strong> ${quote.steel}</p>
+        <p><strong>Calibre:</strong> ${quote.caliber}</p>
+        <p><strong>Medida:</strong> ${quote.measure}</p>
+        <p><strong>Tipo de venta:</strong> ${quote.saleType === "pieza" ? "Por piezas" : "Por kilogramos"}</p>
+        <p><strong>Cantidad:</strong> ${quote.quantity}</p>
+        <p><strong>Precio unitario:</strong> $${quote.basePrice.toFixed(2)}</p>
+
+        <h4 style="margin:20px 0 10px;">Totales</h4>
+        <p><strong>Subtotal:</strong> $${quote.subtotal.toFixed(2)}</p>
+        <p><strong>IVA:</strong> $${quote.iva.toFixed(2)}</p>
+        <p style="font-size: 20px; color:#198754;"><strong>Total:</strong> $${quote.total.toFixed(2)}</p>
+
+        ${quote.notes ? `
+          <h4 style="margin:20px 0 10px;">Notas</h4>
+          <p>${quote.notes}</p>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  function downloadPdf(quote) {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(18);
+    doc.text("Cotización FLEHESE", 20, 20);
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(11);
+    doc.text(`Fecha: ${quote.date}`, 20, 32);
+    doc.text(`Nombre: ${quote.name}`, 20, 40);
+    doc.text(`Correo: ${quote.email}`, 20, 48);
+    doc.text(`Teléfono: ${quote.phone || "No capturado"}`, 20, 56);
+
+    doc.setFont("helvetica", "bold");
+    doc.text("Detalle del producto", 20, 72);
+
+    doc.setFont("helvetica", "normal");
+    doc.text(`Producto: ${quote.product}`, 20, 82);
+    doc.text(`Tipo de acero: ${quote.steel}`, 20, 90);
+    doc.text(`Calibre: ${quote.caliber}`, 20, 98);
+    doc.text(`Medida: ${quote.measure}`, 20, 106);
+    doc.text(`Tipo de venta: ${quote.saleType === "pieza" ? "Por piezas" : "Por kilogramos"}`, 20, 114);
+    doc.text(`Cantidad: ${quote.quantity}`, 20, 122);
+    doc.text(`Precio unitario: $${quote.basePrice.toFixed(2)}`, 20, 130);
+
+    doc.setFont("helvetica", "bold");
+    doc.text("Totales", 20, 146);
+
+    doc.setFont("helvetica", "normal");
+    doc.text(`Subtotal: $${quote.subtotal.toFixed(2)}`, 20, 156);
+    doc.text(`IVA: $${quote.iva.toFixed(2)}`, 20, 164);
+    doc.text(`Total: $${quote.total.toFixed(2)}`, 20, 172);
+
+    if (quote.notes) {
+      doc.setFont("helvetica", "bold");
+      doc.text("Notas", 20, 188);
+
+      doc.setFont("helvetica", "normal");
+      const splitNotes = doc.splitTextToSize(quote.notes, 170);
+      doc.text(splitNotes, 20, 196);
+    }
+
+    doc.save("cotizacion-flehese.pdf");
+  }
+
   if (calculateBtn) {
     calculateBtn.addEventListener("click", function () {
-      calculateQuote();
+      const quote = calculateQuote();
+      if (!quote) return;
+
+      // Abre automáticamente la vista previa al calcular
+      const modalEl = document.getElementById("quotePreviewModal");
+      if (modalEl) {
+        const modal = new bootstrap.Modal(modalEl);
+        modal.show();
+      }
     });
   }
 
@@ -140,50 +249,7 @@ document.addEventListener("DOMContentLoaded", function () {
     downloadPdfBtn.addEventListener("click", function () {
       const quote = lastQuote || calculateQuote();
       if (!quote) return;
-
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(18);
-      doc.text("Cotización FLEHESE", 20, 20);
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(11);
-      doc.text(`Fecha: ${quote.date}`, 20, 32);
-      doc.text(`Nombre: ${quote.name}`, 20, 40);
-      doc.text(`Correo: ${quote.email}`, 20, 48);
-
-      doc.setFont("helvetica", "bold");
-      doc.text("Detalle del producto", 20, 62);
-
-      doc.setFont("helvetica", "normal");
-      doc.text(`Producto: ${quote.product}`, 20, 72);
-      doc.text(`Tipo de acero: ${quote.steel}`, 20, 80);
-      doc.text(`Calibre: ${quote.caliber}`, 20, 88);
-      doc.text(`Medida: ${quote.measure}`, 20, 96);
-      doc.text(`Tipo de venta: ${quote.saleType === "pieza" ? "Por piezas" : "Por kilogramos"}`, 20, 104);
-      doc.text(`Cantidad: ${quote.quantity}`, 20, 112);
-      doc.text(`Precio unitario: $${quote.basePrice.toFixed(2)}`, 20, 120);
-
-      doc.setFont("helvetica", "bold");
-      doc.text("Totales", 20, 136);
-
-      doc.setFont("helvetica", "normal");
-      doc.text(`Subtotal: $${quote.subtotal.toFixed(2)}`, 20, 146);
-      doc.text(`IVA: $${quote.iva.toFixed(2)}`, 20, 154);
-      doc.text(`Total: $${quote.total.toFixed(2)}`, 20, 162);
-
-      if (quote.notes) {
-        doc.setFont("helvetica", "bold");
-        doc.text("Notas", 20, 178);
-
-        doc.setFont("helvetica", "normal");
-        const splitNotes = doc.splitTextToSize(quote.notes, 170);
-        doc.text(splitNotes, 20, 186);
-      }
-
-      doc.save("cotizacion-flehese.pdf");
+      downloadPdf(quote);
     });
   }
 
@@ -192,7 +258,31 @@ document.addEventListener("DOMContentLoaded", function () {
       const quote = lastQuote || calculateQuote();
       if (!quote) return;
 
-      alert("Aquí después se conectará la lógica real del botón Pagar con backend/Mercado Pago.");
+      try {
+        const response = await fetch(`${window.location.origin}/FLEHESE/backend/modules/payments/createPreference.php`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            title: `Cotización FLEHESE - ${quote.product}`,
+            quantity: 1,
+            unit_price: Number(quote.total.toFixed(2)),
+            customer_name: quote.name,
+            customer_email: quote.email
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "No se pudo iniciar el pago");
+        }
+
+        window.location.href = data.init_point;
+      } catch (error) {
+        alert(error.message || "Error al redirigir al pago");
+      }
     });
   }
 });

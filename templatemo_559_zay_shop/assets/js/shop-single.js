@@ -1,115 +1,131 @@
-document.addEventListener("DOMContentLoaded", async function () {
+document.addEventListener("DOMContentLoaded", async () => {
   const params = new URLSearchParams(window.location.search);
   const productId = params.get("id");
 
   const container = document.getElementById("product-detail-container");
-  if (!container) return;
-
-  if (!productId) {
-    container.innerHTML = `
-      <div class="col-12 text-center py-5">
-        <h2>Producto no encontrado</h2>
-        <a href="shop.html" class="btn btn-success mt-3">Volver a productos</a>
-      </div>
-    `;
-    return;
-  }
-
-  const product = await api.getProductById(productId);
-
-  if (!product) {
-    container.innerHTML = `
-      <div class="col-12 text-center py-5">
-        <h2>Producto no disponible</h2>
-        <a href="shop.html" class="btn btn-success mt-3">Volver a productos</a>
-      </div>
-    `;
-    return;
-  }
-
-  const images = product.images && product.images.length > 0
-    ? product.images
-    : [product.image];
-
-  document.getElementById("detail-main-image").src = images[0];
-  document.getElementById("detail-main-image").alt = product.name;
-
-  document.getElementById("detail-name").textContent = product.name;
-  document.getElementById("detail-price").textContent = `$${product.price}`;
-  document.getElementById("detail-description").textContent = product.description;
-  document.getElementById("detail-stock").textContent = `Disponibles: ${product.stock}`;
-  document.getElementById("detail-category").textContent = formatCategory(product.category);
-  document.getElementById("detail-subcategory").textContent = formatCategory(product.subcategory);
-
-  renderThumbnails(images);
-
-  let quantity = 1;
-  const quantityValue = document.getElementById("quantity-value");
+  const mainImage = document.getElementById("detail-main-image");
+  const nameEl = document.getElementById("detail-name");
+  const priceEl = document.getElementById("detail-price");
+  const stockEl = document.getElementById("detail-stock");
+  const categoryEl = document.getElementById("detail-category");
+  const subcategoryEl = document.getElementById("detail-subcategory");
+  const descriptionEl = document.getElementById("detail-description");
+  const thumbnailsEl = document.getElementById("detail-thumbnails");
+  const addToCartBtn = document.getElementById("add-to-cart-btn");
+  const quantityValueEl = document.getElementById("quantity-value");
   const btnMinus = document.getElementById("btn-minus");
   const btnPlus = document.getElementById("btn-plus");
-  const addToCartBtn = document.getElementById("add-to-cart-btn");
 
-  function updateQuantity() {
-    quantityValue.textContent = quantity;
+  let quantity = 1;
+
+  function getSafeImages(product) {
+    if (Array.isArray(product.images) && product.images.length > 0) return product.images;
+    if (product.image && product.image.trim() !== "") return [product.image];
+    return ["assets/img/default.jpg"];
   }
 
-  btnMinus.addEventListener("click", function () {
-    if (quantity > 1) {
-      quantity--;
-      updateQuantity();
-    }
-  });
-
-  btnPlus.addEventListener("click", function () {
-    if (quantity < product.stock) {
-      quantity++;
-      updateQuantity();
-    }
-  });
-
-  addToCartBtn.addEventListener("click", function () {
-    addToCart(
-      product.id,
-      product.name,
-      product.price,
-      product.image,
-      quantity,
-      product.stock
-    );
-  });
-
-  updateQuantity();
-});
-
-function renderThumbnails(images) {
-  const thumbnailsContainer = document.getElementById("detail-thumbnails");
-  const mainImage = document.getElementById("detail-main-image");
-
-  if (!thumbnailsContainer || !mainImage) return;
-
-  thumbnailsContainer.innerHTML = images.map((img, index) => `
-    <div class="col-4">
-      <div class="thumbnail-card ${index === 0 ? "active-thumbnail" : ""}" data-image="${img}">
-        <img src="${img}" alt="Vista del producto" class="img-fluid">
+  function renderNotFound(message = "Producto no encontrado") {
+    if (!container) return;
+    container.innerHTML = `
+      <div class="col-12 text-center py-5">
+        <h2>${message}</h2>
+        <a href="shop.html" class="btn btn-primary mt-3">Volver a productos</a>
       </div>
-    </div>
-  `).join("");
+    `;
+  }
 
-  const thumbnailCards = document.querySelectorAll(".thumbnail-card");
+  if (!productId) {
+    renderNotFound("No se encontró el ID del producto.");
+    return;
+  }
 
-  thumbnailCards.forEach(card => {
-    card.addEventListener("click", function () {
-      mainImage.src = this.dataset.image;
+  try {
+    const response = await window.api.getProductById(productId);
+    const product = response.data;
 
-      thumbnailCards.forEach(c => c.classList.remove("active-thumbnail"));
-      this.classList.add("active-thumbnail");
-    });
-  });
-}
+    if (!product) {
+      renderNotFound();
+      return;
+    }
 
-function formatCategory(text) {
-  if (!text) return "";
-  return text
-    .replaceAll("-", " ")
-    .replace(/\b\w/g, l => l.toUpperCase());
-}
+    const images = getSafeImages(product);
+
+    if (nameEl) nameEl.textContent = product.name || "Producto";
+    if (priceEl) priceEl.textContent = `$${Number(product.price || 0).toFixed(2)}`;
+    if (stockEl) stockEl.textContent = `Disponibles: ${product.stock ?? 0}`;
+    if (categoryEl) categoryEl.textContent = product.category || "Categoría";
+    if (subcategoryEl) subcategoryEl.textContent = product.subcategory || "Subcategoría";
+    if (descriptionEl) descriptionEl.textContent = product.description || "Sin descripción";
+
+    if (mainImage) {
+      mainImage.src = images[0];
+      mainImage.alt = product.name || "Producto";
+      mainImage.onerror = function () {
+        this.onerror = null;
+        this.src = "assets/img/default.jpg";
+      };
+    }
+
+    if (thumbnailsEl) {
+      thumbnailsEl.innerHTML = images.map(img => `
+        <div class="col-3">
+          <img
+            src="${img}"
+            alt="${product.name || 'Producto'}"
+            class="img-fluid border rounded thumb-image"
+            style="cursor:pointer; height: 80px; object-fit: cover;"
+            onerror="this.onerror=null;this.src='assets/img/default.jpg';"
+          >
+        </div>
+      `).join("");
+
+      thumbnailsEl.querySelectorAll(".thumb-image").forEach(img => {
+        img.addEventListener("click", () => {
+          if (mainImage) mainImage.src = img.src;
+        });
+      });
+    }
+
+    if (btnMinus) {
+      btnMinus.addEventListener("click", () => {
+        if (quantity > 1) quantity--;
+        if (quantityValueEl) quantityValueEl.textContent = quantity;
+      });
+    }
+
+    if (btnPlus) {
+      btnPlus.addEventListener("click", () => {
+        quantity++;
+        if (quantityValueEl) quantityValueEl.textContent = quantity;
+      });
+    }
+
+    if (addToCartBtn) {
+      addToCartBtn.addEventListener("click", () => {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        const existing = cart.find(item => Number(item.id) === Number(product.id));
+
+        if (existing) {
+          existing.quantity += quantity;
+        } else {
+          cart.push({
+            id: product.id,
+            name: product.name,
+            price: Number(product.price || 0),
+            image: product.image || images[0],
+            stock: product.stock ?? 0,
+            quantity
+          });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert("Producto agregado al carrito");
+      });
+    }
+
+  } catch (error) {
+    console.error("Error cargando detalle:", error);
+    renderNotFound("No se pudo cargar el producto.");
+  }
+});

@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/templatemo.css">
     <link rel="stylesheet" href="assets/css/custom.css">
-
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
     <!-- Load fonts style after rendering the layout styles -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
     <link rel="stylesheet" href="assets/css/fontawesome.min.css">
@@ -194,6 +194,35 @@ https://templatemo.com/tm-559-zay-shop
                                 Puedes abrir la ubicación en Google Maps o comunicarte directamente con nosotros por teléfono o WhatsApp.
                             </p>
                         </div>
+                        <div class="card shadow-sm border-0 rounded-4">
+                            <div class="card-body p-4">
+                                <h2 class="h4 mb-4">Envíanos un mensaje</h2>
+
+                                <form id="contact-form">
+                                <div class="mb-1">
+                                    <label class="form-label">Nombre completo</label>
+                                    <input type="text" class="form-control" name="full_name" required>
+                                </div>
+
+                                <div class="mb-1">
+                                    <label class="form-label">Correo electrónico</label>
+                                    <input type="email" class="form-control" name="email" required>
+                                </div>
+
+                                <div class="mb-1">
+                                    <label class="form-label">Asunto</label>
+                                    <input type="text" class="form-control" name="subject" required>
+                                </div>
+
+                                <div class="mb-1">
+                                    <label class="form-label">Mensaje</label>
+                                    <textarea class="form-control" name="message" rows="5" required></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-success">Enviar mensaje</button>
+                                </form>
+                            </div>
+                            </div>
                     </div>
                 </div>
 
@@ -269,9 +298,10 @@ https://templatemo.com/tm-559-zay-shop
     <script src="assets/js/templatemo.js"></script>
     <script src="assets/js/custom.js"></script>
     <script src="assets/js/cart.js"></script>
-    <script src="assets/js/services/mockService.js"></script>
     <script src="assets/js/services/backendService.js"></script>
     <script src="assets/js/services/api.js"></script>
+    <script src="assets/js/contact-submit.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
     <!-- End Script -->
 </body>
 

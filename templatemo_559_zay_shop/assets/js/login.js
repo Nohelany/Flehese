@@ -1,32 +1,40 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("admin-login-form");
-  const message = document.getElementById("login-message");
-
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector("#login-form");
   if (!form) return;
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
+  function showToast(message, type = "success") {
+    Toastify({
+      text: message,
+      duration: 3200,
+      gravity: "top",
+      position: "right",
+      close: true,
+      stopOnFocus: true,
+      style: {
+        background: type === "success"
+          ? "linear-gradient(to right, #198754, #157347)"
+          : "linear-gradient(to right, #dc3545, #b02a37)",
+        borderRadius: "12px"
+      }
+    }).showToast();
+  }
 
-    const user = document.getElementById("admin-user").value.trim();
-    const password = document.getElementById("admin-password").value.trim();
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-    if (!user || !password) {
-      message.textContent = "Completa usuario y contraseña.";
-      message.className = "mt-3 text-center small text-danger";
-      return;
-    }
+    try {
+      const email = form.querySelector("[name='email']")?.value?.trim() || "";
+      const password = form.querySelector("[name='password']")?.value?.trim() || "";
 
-    // Temporal
-    if (user === "admin" && password === "1234") {
-      message.textContent = "Acceso correcto. Redirigiendo...";
-      message.className = "mt-3 text-center small text-success";
+      const result = await window.api.adminLogin({ email, password });
+
+      showToast(result.message || "Inicio de sesión correcto", "success");
 
       setTimeout(() => {
         window.location.href = "admin.html";
-      }, 700);
-    } else {
-      message.textContent = "Credenciales incorrectas.";
-      message.className = "mt-3 text-center small text-danger";
+      }, 900);
+    } catch (error) {
+      showToast(error.message || "No se pudo iniciar sesión", "error");
     }
   });
 });

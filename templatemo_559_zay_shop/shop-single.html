@@ -97,70 +97,74 @@ https://templatemo.com/tm-559-zay-shop
     </div>
 
     <!-- Open Content -->
-    <section class="bg-light">
-        <div class="container pb-5">
-            <div class="row" id="product-detail-container">
+   <section class="bg-light">
+    <div class="container pb-5">
+        <div class="row" id="product-detail-container">
 
-                <div class="col-lg-5 mt-5">
-                    <div class="card product-detail-card mb-3">
-                        <img class="card-img img-fluid" src="" alt="" id="detail-main-image">
-                    </div>
-
-                    <div class="row g-2 mt-2" id="detail-thumbnails">
-                        <!-- Miniaturas dinámicas -->
-                    </div>
+            <div class="col-lg-5 mt-5">
+                <div class="card product-detail-card mb-3">
+                    <img class="card-img img-fluid"
+                         src="assets/img/default.jpg"
+                         alt="Producto"
+                         id="detail-main-image"
+                         onerror="this.onerror=null;this.src='assets/img/default.jpg';">
                 </div>
 
-                <div class="col-lg-7 mt-5">
-                    <div class="card product-detail-info-card">
-                        <div class="card-body">
-                            <h1 class="product-detail-title mb-3" id="detail-name">Producto</h1>
-
-                            <p class="product-detail-price mb-2" id="detail-price">$0</p>
-
-                            <p class="product-detail-stock mb-3" id="detail-stock">Disponibles: 0</p>
-
-                            <div class="product-detail-meta mb-3">
-                                <span class="detail-badge" id="detail-category">Categoría</span>
-                                <span class="detail-badge" id="detail-subcategory">Subcategoría</span>
-                            </div>
-
-                            <h6 class="detail-section-title">Descripción</h6>
-                            <p class="product-detail-description" id="detail-description"></p>
-
-                            <div class="row mt-4 align-items-center">
-                                <div class="col-auto">
-                                    <span class="detail-section-title">Cantidad</span>
-                                </div>
-                                <div class="col-auto">
-                                    <div class="quantity-box">
-                                        <button type="button" class="btn quantity-btn" id="btn-minus">-</button>
-                                        <span class="quantity-value" id="quantity-value">1</span>
-                                        <button type="button" class="btn quantity-btn" id="btn-plus">+</button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row pt-4">
-                                <div class="col-md-6 mb-2">
-                                    <button type="button" class="btn btn-success btn-lg w-100" id="add-to-cart-btn">
-                                        Agregar al carrito
-                                    </button>
-                                </div>
-                                <div class="col-md-6 mb-2">
-                                    <a href="shop.html" class="btn btn-outline-secondary btn-lg w-100">
-                                        Volver a productos
-                                    </a>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
+                <div class="row g-2 mt-2" id="detail-thumbnails">
+                    <!-- Miniaturas dinámicas -->
                 </div>
-
             </div>
+
+            <div class="col-lg-7 mt-5">
+                <div class="card product-detail-info-card">
+                    <div class="card-body">
+                        <h1 class="product-detail-title mb-3" id="detail-name">Producto</h1>
+
+                        <p class="product-detail-price mb-2" id="detail-price">$0.00</p>
+
+                        <p class="product-detail-stock mb-3" id="detail-stock">Disponibles: 0</p>
+
+                        <div class="product-detail-meta mb-3">
+                            <span class="detail-badge" id="detail-category">Categoría</span>
+                            <span class="detail-badge" id="detail-subcategory">Subcategoría</span>
+                        </div>
+
+                        <h6 class="detail-section-title">Descripción</h6>
+                        <p class="product-detail-description" id="detail-description">Sin descripción</p>
+
+                        <div class="row mt-4 align-items-center">
+                            <div class="col-auto">
+                                <span class="detail-section-title">Cantidad</span>
+                            </div>
+                            <div class="col-auto">
+                                <div class="quantity-box d-flex align-items-center gap-3">
+                                    <button type="button" class="btn quantity-btn btn-success" id="btn-minus">-</button>
+                                    <span class="quantity-value" id="quantity-value">1</span>
+                                    <button type="button" class="btn quantity-btn btn-success" id="btn-plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row pt-4">
+                            <div class="col-md-6 mb-2">
+                                <button type="button" class="btn btn-success btn-lg w-100" id="add-to-cart-btn">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <a href="shop.html" class="btn btn-outline-secondary btn-lg w-100">
+                                    Volver a productos
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
         </div>
-    </section>
+    </div>
+</section>
     <!-- Close Content -->
 
     <!-- Start Footer -->
@@ -208,7 +212,27 @@ https://templatemo.com/tm-559-zay-shop
             </div>
 
         </div>
+<div class="row" id="product-detail-container">
+  <div class="col-lg-5">
+    <img id="product-main-image" src="" alt="" class="img-fluid">
+    <div id="product-thumbnails" class="mt-3 d-flex flex-wrap"></div>
+  </div>
 
+  <div class="col-lg-7">
+    <h1 id="product-title"></h1>
+    <p><strong>Disponibles:</strong> <span id="product-stock"></span></p>
+    <h3 id="product-price"></h3>
+    <p id="product-description"></p>
+
+    <div class="mt-3">
+      <input type="number" id="product-quantity" value="1" min="1" class="form-control" style="width:120px;">
+    </div>
+
+    <button id="add-to-cart-btn" class="btn btn-success mt-3">
+      Agregar al carrito
+    </button>
+  </div>
+</div>
         <div class="w-100 bg-black py-3">
             <div class="container">
                 <div class="row pt-2">
@@ -230,7 +254,6 @@ https://templatemo.com/tm-559-zay-shop
     <script src="assets/js/templatemo.js"></script>
     <script src="assets/js/custom.js"></script>
     <script src="assets/js/cart.js"></script>
-    <script src="assets/js/services/mockService.js"></script>
     <script src="assets/js/services/backendService.js"></script>
     <script src="assets/js/services/api.js"></script>
     <script src="assets/js/shop-single.js"></script>

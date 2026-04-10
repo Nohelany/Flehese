@@ -2,7 +2,7 @@
 <html lang="es">
 
 <head>
-    <title>FLEHESE - Login Administrador</title>
+    <title>FLEHESE - Acceso Administrador</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -12,69 +12,158 @@
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/templatemo.css">
     <link rel="stylesheet" href="assets/css/custom.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;200;300;400;500;700;900&display=swap">
     <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef3f8 0%, #dfe8f1 100%);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 460px;
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.10);
+            padding: 38px 34px;
+        }
+
+        .login-logo {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 10px;
+        }
+
+        .login-title {
+            text-align: center;
+            font-weight: 800;
+            color: #1f4d8f;
+            margin-bottom: 6px;
+            font-size: 2.3rem;
+            line-height: 1.1;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #6c757d;
+            margin-bottom: 28px;
+            font-size: 1.05rem;
+        }
+
+        .login-form label {
+            font-weight: 500;
+            color: #2b2b2b;
+            margin-bottom: 8px;
+        }
+
+        .login-form .form-control {
+            min-height: 50px;
+            border-radius: 14px;
+            border: 1px solid #ccd6e0;
+            padding: 0 14px;
+            font-size: 1rem;
+        }
+
+        .login-form .form-control:focus {
+            box-shadow: 0 0 0 0.2rem rgba(31, 77, 143, 0.12);
+            border-color: #1f4d8f;
+        }
+
+        .login-btn {
+            width: 100%;
+            border: 0;
+            border-radius: 14px;
+            min-height: 50px;
+            background: #1f4d8f;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: 0.2s ease;
+        }
+
+        .login-btn:hover {
+            background: #173d72;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #1f4d8f;
+            font-weight: 500;
+            margin-top: 18px;
+        }
+
+        .login-helper {
+            background: #f7fafc;
+            border: 1px solid #e4ebf2;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-top: 18px;
+            font-size: 0.95rem;
+            color: #5f6b76;
+        }
+    </style>
 </head>
 
-<body class="admin-login-body">
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <img src="assets/img/fleheselogopng.png" alt="Logo Flehese" class="login-logo">
 
-    <nav class="navbar navbar-expand-lg navbar-light shadow">
-        <div class="container d-flex justify-content-between align-items-center">
-            <a class="navbar-brand logo h1 align-self-center d-flex align-items-center" href="index.html">
-                <img src="assets/img/fleheselogopng.png" alt="Logo Flehese" class="logo-img">
-                <span>FLEHESE</span>
+            <h1 class="login-title">Acceso<br>Administrador</h1>
+            <p class="login-subtitle">
+                Inicia sesión para gestionar inventario, cotizaciones y mensajes.
+            </p>
+
+            <form id="login-form" class="login-form">
+                <div class="mb-3">
+                    <label for="login-email">Usuario o correo</label>
+                    <input type="email" id="login-email" name="email" class="form-control" placeholder="admin@flehese.com" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="login-btn">Entrar al panel</button>
+            </form>
+
+            <div class="login-helper">
+                Usa tus credenciales de administrador para acceder al panel interno.
+            </div>
+
+            <a href="index.html" class="back-link">
+                <i class="fa fa-arrow-left"></i>
+                Volver al sitio
             </a>
         </div>
-    </nav>
+    </div>
 
-    <section class="admin-login-section">
-        <div class="container">
-            <div class="row justify-content-center align-items-center min-vh-100">
-                <div class="col-lg-5 col-md-7">
-                    <div class="card admin-login-card">
-                        <div class="card-body p-5">
-                            <div class="text-center mb-4">
-                                <h1 class="admin-login-title">Acceso Administrador</h1>
-                                <p class="admin-login-subtitle">
-                                    Inicia sesión para gestionar inventario, pedidos y cotizaciones.
-                                </p>
-                            </div>
-
-                            <form id="admin-login-form">
-                                <div class="mb-3">
-                                    <label class="form-label">Usuario o correo</label>
-                                    <input type="text" class="form-control admin-input" id="admin-user" placeholder="Ingresa tu usuario" required>
-                                </div>
-
-                                <div class="mb-4">
-                                    <label class="form-label">Contraseña</label>
-                                    <input type="password" class="form-control admin-input" id="admin-password" placeholder="Ingresa tu contraseña" required>
-                                </div>
-
-                                <div class="d-grid">
-                                    <button type="submit" class="btn admin-btn-primary">Entrar al panel</button>
-                                </div>
-
-                                <div id="login-message" class="mt-3 text-center small"></div>
-                            </form>
-
-                            <div class="text-center mt-4">
-                                <a href="index.html" class="admin-back-link">
-                                    <i class="fas fa-arrow-left me-2"></i>Volver al sitio
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
+    <script src="assets/js/services/backendService.js"></script>
+    <script src="assets/js/services/api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="assets/js/login.js"></script>
     <script src="assets/js/jquery-1.11.0.min.js"></script>
     <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
     <script src="assets/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/templatemo.js"></script>
     <script src="assets/js/custom.js"></script>
-    <script src="assets/js/login.js"></script>
 </body>
 </html>

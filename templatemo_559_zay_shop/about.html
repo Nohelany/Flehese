@@ -114,73 +114,82 @@ https://templatemo.com/tm-559-zay-shop
                         <h2 class="h3 mb-4">Solicita tu cotización</h2>
 
                         <form id="quote-form">
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label class="form-label">Nombre completo</label>
-                                    <input type="text" class="form-control" id="customer-name" required>
-                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nombre completo</label>
+                                        <input type="text" class="form-control" id="customer-name" name="full_name" required>
+                                    </div>
 
-                                <div class="col-md-6">
-                                    <label class="form-label">Correo electrónico</label>
-                                    <input type="email" class="form-control" id="customer-email" required>
-                                </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Correo electrónico</label>
+                                        <input type="email" class="form-control" id="customer-email" name="email" required>
+                                    </div>
 
-                                <div class="col-md-6">
-                                    <label class="form-label">Tipo de producto</label>
-                                    <select class="form-control" id="product-type" required>
-                                        <option value="">Selecciona</option>
-                                        <option value="fleje">Fleje</option>
-                                        <option value="hebilla">Hebilla</option>
-                                    </select>
-                                </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Teléfono</label>
+                                        <input type="text" class="form-control" id="customer-phone" name="phone" placeholder="Ej. 4441234567">
+                                    </div>
 
-                                <div class="col-md-6">
-                                    <label class="form-label">Tipo de acero</label>
-                                    <select class="form-control" id="steel-type" required>
-                                        <option value="">Selecciona</option>
-                                        <option value="430">430</option>
-                                        <option value="304">304</option>
-                                        <option value="201">201</option>
-                                        <option value="316">316</option>
-                                    </select>
-                                </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tipo de producto</label>
+                                        <select class="form-control" id="product-type" name="product_type" required>
+                                            <option value="">Selecciona</option>
+                                            <option value="fleje">Fleje</option>
+                                            <option value="hebilla">Hebilla</option>
+                                        </select>
+                                    </div>
 
-                                <div class="col-md-6" id="caliber-group">
-                                    <label class="form-label">Calibre</label>
-                                    <input type="text" class="form-control" id="caliber" placeholder="Ej. 26">
-                                </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tipo de acero</label>
+                                        <select class="form-control" id="steel-type" name="material_type" required>
+                                            <option value="">Selecciona</option>
+                                            <option value="430">430</option>
+                                            <option value="304">304</option>
+                                            <option value="201">201</option>
+                                            <option value="316">316</option>
+                                        </select>
+                                    </div>
 
-                                <div class="col-md-6">
-                                    <label class="form-label">Medida</label>
-                                    <input type="text" class="form-control" id="measure" placeholder="Ej. 3/4, 1/2, 1 1/4" required>
-                                </div>
+                                    <div class="col-md-6" id="caliber-group">
+                                        <label class="form-label">Calibre</label>
+                                        <input type="text" class="form-control" id="caliber" name="gauge" placeholder="Ej. 26" required>
+                                    </div>
 
-                                <div class="col-md-6">
-                                    <label class="form-label">Tipo de venta</label>
-                                    <select class="form-control" id="sale-type" required>
-                                        <option value="">Selecciona</option>
-                                        <option value="pieza">Por piezas</option>
-                                        <option value="kg">Por kilogramos</option>
-                                    </select>
-                                </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Medida</label>
+                                        <input type="text" class="form-control" id="measure" name="measurement" placeholder="Ej. 3/4, 1/2, 1 1/4" required>
+                                    </div>
 
-                                <div class="col-md-6">
-                                    <label class="form-label">Cantidad</label>
-                                    <input type="number" min="1" class="form-control" id="quantity" required>
-                                </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tipo de venta</label>
+                                        <select class="form-control" id="sale-type" name="sale_format" required>
+                                            <option value="">Selecciona</option>
+                                            <option value="pieza">Por piezas</option>
+                                            <option value="kg">Por kilogramos</option>
+                                        </select>
+                                    </div>
 
-                                <div class="col-12">
-                                    <label class="form-label">Notas adicionales</label>
-                                    <textarea class="form-control" id="notes" rows="3" placeholder="Escribe cualquier detalle adicional de tu pedido..."></textarea>
-                                </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Cantidad</label>
+                                        <input type="number" min="1" class="form-control" id="quantity" name="quantity" required>
+                                    </div>
 
-                                <div class="col-12 d-flex flex-wrap gap-2 mt-3">
-                                    <button type="button" class="btn btn-success" id="calculate-btn">Calcular cotización</button>
-                                    <button type="button" class="btn quote-btn-outline" id="download-pdf-btn">Descargar PDF</button>
-                                    <button type="button" class="btn btn-dark" id="pay-btn">Pagar</button>
+                                    <div class="col-12">
+                                        <label class="form-label">Notas adicionales</label>
+                                        <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Escribe cualquier detalle adicional de tu pedido..."></textarea>
+                                    </div>
+
+                                    <!-- Campo oculto para guardar el total calculado -->
+                                    <input type="hidden" id="estimated-total" name="estimated_total">
+
+                                    <div class="col-12 d-flex flex-wrap gap-2 mt-3">
+                                        <button type="button" class="btn btn-success" id="calculate-btn">Calcular cotización</button>
+                                        <button type="button" class="btn quote-btn-outline" id="download-pdf-btn">Descargar PDF</button>
+                                        <button type="submit" class="btn btn-primary">Enviar cotización</button>
+                                        <button type="button" class="btn btn-dark" id="pay-btn">Pagar</button>
+                                    </div>
                                 </div>
-                            </div>
-                        </form>
+                            </form>
                     </div>
                 </div>
             </div>
@@ -202,8 +211,23 @@ https://templatemo.com/tm-559-zay-shop
 
         </div>
     </section>
-
-
+    <!--VIsta previa de cotización
+    <div class="modal fade" id="quotePreviewModal" tabindex="-1" aria-labelledby="quotePreviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+            <h5 class="modal-title" id="quotePreviewModalLabel">Vista previa de cotización</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+            <div id="quote-pdf-preview" class="p-2 bg-white" style="min-height: 150px; border: 1px solid #ddd; border-radius: 12px;">
+            <p class="text-muted mb-0">Primero calcula una cotización para ver la vista previa.</p>
+            </div>
+        </div>
+        </div>
+    </div>
+    </div>
+-->
     <!-- Start Footer -->
     <footer class="bg-dark" id="tempaltemo_footer">
         <div class="container py-4">
@@ -271,11 +295,11 @@ https://templatemo.com/tm-559-zay-shop
     <script src="assets/js/templatemo.js"></script>
     <script src="assets/js/custom.js"></script>
     <script src="assets/js/cart.js"></script>
-    <script src="assets/js/services/mockService.js"></script>
     <script src="assets/js/services/backendService.js"></script>
     <script src="assets/js/services/api.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="assets/js/cotizador.js"></script>
+    <script src="assets/js/quote-submit.js"></script>
     <!-- End Script -->
 </body>
 
