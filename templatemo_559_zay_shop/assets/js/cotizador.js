@@ -11,14 +11,107 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let lastQuote = null;
 
-  // Oculta calibre si el producto es hebilla
+  async function fetchStripeSession(sessionId) {
+    const response = await fetch(
+      `${window.location.origin}/FLEHESE/backend/modules/payments/getCheckoutSession.php?session_id=${encodeURIComponent(sessionId)}`
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "No se pudo recuperar la sesión de pago");
+    }
+
+    return data.data;
+  }
+
+  async function savePaymentRecord(payload) {
+    const response = await fetch(
+      `${window.location.origin}/FLEHESE/backend/modules/payments/savePayment.php`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "No se pudo guardar el pago");
+    }
+
+    return data;
+  }
+
+  async function handleQuotePaymentStatus() {
+    const params = new URLSearchParams(window.location.search);
+    const paymentStatus = params.get("payment");
+    const sessionId = params.get("session_id");
+
+    if (paymentStatus === "success" && sessionId) {
+      try {
+        const session = await fetchStripeSession(sessionId);
+
+        await savePaymentRecord({
+          source_type: "quote",
+          source_id: null,
+          stripe_session_id: session.session_id,
+          customer_email: session.customer_email,
+          amount: session.amount_total,
+          currency: session.currency,
+          payment_status: session.payment_status,
+          payment_intent_id: session.payment_intent_id
+        });
+
+        if (summary) {
+          summary.innerHTML = `
+            <div class="alert alert-success rounded-4 shadow-sm p-4">
+              <h4 class="mb-2">¡Pago realizado con éxito!</h4>
+              <p class="mb-1">Tu cotización fue procesada correctamente.</p>
+              <p class="mb-0"><strong>Total pagado:</strong> $${Number(session.amount_total || 0).toFixed(2)}</p>
+            </div>
+          `;
+        }
+
+        window.history.replaceState({}, document.title, "about.html");
+      } catch (error) {
+        alert(error.message || "No se pudo confirmar el pago");
+      }
+    }
+
+    if (paymentStatus === "cancel") {
+      if (summary) {
+        summary.innerHTML = `
+          <div class="alert alert-warning rounded-4 shadow-sm p-4">
+            <h4 class="mb-2">Pago cancelado</h4>
+            <p class="mb-0">Tu cotización sigue disponible y puedes volver a intentarlo.</p>
+          </div>
+        `;
+      }
+
+      window.history.replaceState({}, document.title, "about.html");
+    }
+  }
+
+  handleQuotePaymentStatus();
+
   if (productType) {
     productType.addEventListener("change", function () {
       if (this.value === "hebilla") {
-        caliberGroup.style.display = "none";
-        document.getElementById("caliber").value = "";
+        if (caliberGroup) {
+          caliberGroup.style.display = "none";
+        }
+        const caliberInput = document.getElementById("caliber");
+        if (caliberInput) {
+          caliberInput.value = "";
+        }
       } else {
-        caliberGroup.style.display = "block";
+        if (caliberGroup) {
+          caliberGroup.style.display = "block";
+        }
       }
     });
   }
@@ -43,16 +136,16 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function calculateQuote() {
-    const name = document.getElementById("customer-name").value.trim();
-    const email = document.getElementById("customer-email").value.trim();
+    const name = document.getElementById("customer-name")?.value?.trim() || "";
+    const email = document.getElementById("customer-email")?.value?.trim() || "";
     const phone = document.getElementById("customer-phone")?.value?.trim() || "";
-    const product = document.getElementById("product-type").value;
-    const steel = document.getElementById("steel-type").value;
-    const caliber = document.getElementById("caliber").value.trim();
-    const measure = document.getElementById("measure").value.trim();
-    const saleType = document.getElementById("sale-type").value;
-    const quantity = parseFloat(document.getElementById("quantity").value);
-    const notes = document.getElementById("notes").value.trim();
+    const product = document.getElementById("product-type")?.value || "";
+    const steel = document.getElementById("steel-type")?.value || "";
+    const caliber = document.getElementById("caliber")?.value?.trim() || "";
+    const measure = document.getElementById("measure")?.value?.trim() || "";
+    const saleType = document.getElementById("sale-type")?.value || "";
+    const quantity = parseFloat(document.getElementById("quantity")?.value || 0);
+    const notes = document.getElementById("notes")?.value?.trim() || "";
 
     if (!name || !email || !product || !steel || !measure || !saleType || !quantity) {
       alert("Por favor completa todos los campos obligatorios.");
@@ -98,6 +191,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function renderSummary(quote) {
+    if (!summary) return;
+
     summary.innerHTML = `
       <div class="quote-summary-box">
         <div class="mb-3">
@@ -236,7 +331,6 @@ document.addEventListener("DOMContentLoaded", function () {
       const quote = calculateQuote();
       if (!quote) return;
 
-      // Abre automáticamente la vista previa al calcular
       const modalEl = document.getElementById("quotePreviewModal");
       if (modalEl) {
         const modal = new bootstrap.Modal(modalEl);
@@ -259,16 +353,14 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!quote) return;
 
       try {
-        const response = await fetch(`${window.location.origin}/FLEHESE/backend/modules/payments/createPreference.php`, {
+        const response = await fetch(`${window.location.origin}/FLEHESE/backend/modules/payments/createCheckoutSession.php`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
             title: `Cotización FLEHESE - ${quote.product}`,
-            quantity: 1,
-            unit_price: Number(quote.total.toFixed(2)),
-            customer_name: quote.name,
+            amount: Number(quote.total.toFixed(2)),
             customer_email: quote.email
           })
         });
@@ -276,12 +368,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-          throw new Error(data.message || "No se pudo iniciar el pago");
+          throw new Error(data.message || "No se pudo iniciar el pago con Stripe");
         }
 
-        window.location.href = data.init_point;
+        window.location.href = data.data.checkout_url;
       } catch (error) {
-        alert(error.message || "Error al redirigir al pago");
+        alert(error.message || "Error al redirigir a Stripe");
       }
     });
   }

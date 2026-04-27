@@ -29,6 +29,9 @@
   }
 
   window.backendService = {
+    getAdminPayments() {
+  return request(`${BASE_URL}/admin/payments/list.php`);
+    },
     getProducts() {
       return request(`${BASE_URL}/products/list.php`);
     },

@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await loadProducts();
     await loadQuotes();
     await loadContacts();
+    await loadPayments();
     setupCreateProductForm();
 
     const logoutBtn = document.querySelector("#logout-btn");
@@ -273,6 +274,36 @@ async function loadContacts() {
       });
     });
 
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function loadPayments() {
+  try {
+    const result = await window.api.getAdminPayments();
+    const payments = result.data;
+    const tbody = document.querySelector("#payments-table-body");
+    if (!tbody) return;
+
+    tbody.innerHTML = "";
+
+    payments.forEach((payment) => {
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${payment.id}</td>
+        <td>${payment.source_type}</td>
+        <td>${payment.customer_email || ""}</td>
+        <td>$${Number(payment.amount || 0).toFixed(2)}</td>
+        <td>${payment.currency}</td>
+        <td>${payment.payment_status}</td>
+        <td style="max-width:180px; word-break: break-all;">${payment.stripe_session_id}</td>
+        <td>${payment.created_at}</td>
+      `;
+
+      tbody.appendChild(row);
+    });
   } catch (error) {
     console.error(error);
   }
