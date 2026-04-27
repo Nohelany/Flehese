@@ -1,4 +1,8 @@
 <?php
+/**
+ * [CAMBIO] Devuelve todos los pagos registrados para mostrarlos en el panel admin.
+ */
+
 require_once __DIR__ . '/../../../config/db.php';
 require_once __DIR__ . '/../../../helpers/response.php';
 require_once __DIR__ . '/../../../helpers/auth.php';

@@ -1,5 +1,11 @@
 <?php
+/**
+ * [CAMBIO] Crea una sesión de Stripe Checkout para pagar el carrito.
+ * Recibe los productos del carrito y genera line_items dinámicos.
+ */
+
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../config/stripe.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -9,8 +15,6 @@ $items = $input['items'] ?? [];
 if (!is_array($items) || count($items) === 0) {
     jsonError('No hay productos en el carrito', 422);
 }
-
-$stripeSecretKey = 'AQUI_TU_SK_TEST';
 
 $successUrl = 'http://localhost/FLEHESE/templatemo_559_zay_shop/cart.html?payment=success&session_id={CHECKOUT_SESSION_ID}';
 $cancelUrl  = 'http://localhost/FLEHESE/templatemo_559_zay_shop/cart.html?payment=cancel';
@@ -23,7 +27,7 @@ $params = [
 
 $validItems = 0;
 
-foreach ($items as $index => $item) {
+foreach ($items as $item) {
     $name = trim($item['name'] ?? '');
     $price = isset($item['price']) ? (float)$item['price'] : 0;
     $quantity = isset($item['quantity']) ? (int)$item['quantity'] : 1;
@@ -36,6 +40,7 @@ foreach ($items as $index => $item) {
     $params["line_items[$validItems][price_data][product_data][name]"] = $name;
     $params["line_items[$validItems][price_data][unit_amount]"] = (int) round($price * 100);
     $params["line_items[$validItems][quantity]"] = $quantity;
+
     $validItems++;
 }
 

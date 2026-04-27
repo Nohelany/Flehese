@@ -1,5 +1,11 @@
 <?php
+/**
+ * [CAMBIO] Recupera desde Stripe el detalle de una sesión de checkout.
+ * Se usa cuando Stripe redirige de regreso con session_id.
+ */
+
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../config/stripe.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -8,8 +14,6 @@ $sessionId = trim($_GET['session_id'] ?? '');
 if ($sessionId === '') {
     jsonError('Falta session_id', 422);
 }
-
-$stripeSecretKey = 'AQUI_TU_SK_TEST';
 
 $ch = curl_init('https://api.stripe.com/v1/checkout/sessions/' . urlencode($sessionId) . '?expand[]=payment_intent');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);

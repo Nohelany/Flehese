@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await loadQuotes();
     await loadContacts();
     await loadPayments();
+    await loadOrders();
     setupCreateProductForm();
 
     const logoutBtn = document.querySelector("#logout-btn");
@@ -69,7 +70,61 @@ async function loadDashboard() {
     console.error(error);
   }
 }
+// Carga los pedidos registrados dentro del panel admin
+async function loadOrders() {
+  try {
+    const result = await window.api.getAdminOrders();
+    const orders = result.data;
+    const tbody = document.querySelector("#orders-table-body");
+    if (!tbody) return;
 
+    tbody.innerHTML = "";
+
+    orders.forEach((order) => {
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${order.id}</td>
+        <td>${order.customer_name || ""}</td>
+        <td>${order.customer_email || ""}</td>
+        <td>$${Number(order.total || 0).toFixed(2)}</td>
+        <td>${order.payment_status}</td>
+        <td>${order.order_status}</td>
+        <td>
+          <select class="form-control order-status-select" data-id="${order.id}">
+            <option value="new" ${order.order_status === "new" ? "selected" : ""}>Nuevo</option>
+            <option value="paid" ${order.order_status === "paid" ? "selected" : ""}>Pagado</option>
+            <option value="processing" ${order.order_status === "processing" ? "selected" : ""}>En proceso</option>
+            <option value="completed" ${order.order_status === "completed" ? "selected" : ""}>Completado</option>
+            <option value="cancelled" ${order.order_status === "cancelled" ? "selected" : ""}>Cancelado</option>
+          </select>
+        </td>
+        <td>${order.created_at}</td>
+      `;
+
+      tbody.appendChild(row);
+    });
+
+    document.querySelectorAll(".order-status-select").forEach((select) => {
+      select.addEventListener("change", async () => {
+        try {
+          const result = await window.api.updateAdminOrderStatus({
+            id: Number(select.dataset.id),
+            order_status: select.value
+          });
+
+          showToast(result.message || "Estado actualizado", "success");
+          await loadOrders();
+        } catch (error) {
+          showToast(error.message || "No se pudo actualizar el estado del pedido", "error");
+        }
+      });
+    });
+
+  } catch (error) {
+    console.error(error);
+  }
+}
 async function loadProducts() {
   try {
     const result = await window.api.getAdminProducts();
@@ -279,6 +334,7 @@ async function loadContacts() {
   }
 }
 
+// [CAMBIO] Renderiza los pagos guardados en la tabla payments dentro del panel admin
 async function loadPayments() {
   try {
     const result = await window.api.getAdminPayments();

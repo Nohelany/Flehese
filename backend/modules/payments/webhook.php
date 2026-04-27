@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../../config/db.php';
 
-$stripeSecretKey = 'AQUI_TU_SK_TEST';
+$stripeSecretKey = 'sk_test_51TPr5zIToODwJuoBdy6zL8Gak6RxSrTRHgxrU5edfvpqh2dSOBaf1DsBJ7AdwAVot3pg5MXqDgIDmhdnVzBgYppX00aeO0wI1d';
 $endpointSecret = 'AQUI_TU_WEBHOOK_SECRET';
 
 $payload = @file_get_contents('php://input');

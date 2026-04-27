@@ -1,4 +1,8 @@
 <?php
+/**
+ * [CAMBIO] Actualiza la información completa de un producto desde admin.
+ */
+
 require_once __DIR__ . '/../../../config/db.php';
 require_once __DIR__ . '/../../../helpers/response.php';
 require_once __DIR__ . '/../../../helpers/auth.php';
@@ -17,7 +21,7 @@ $price = isset($input['price']) ? (float)$input['price'] : 0;
 $cost = isset($input['cost']) ? (float)$input['cost'] : 0;
 
 if ($id <= 0 || $name === '' || $description === '' || $category === '' || $subcategory === '') {
-    jsonError('Datos inválidos para actualizar producto', 422);
+    jsonError('Datos inválidos para actualizar el producto', 422);
 }
 
 try {
@@ -45,7 +49,6 @@ try {
     ]);
 
     jsonSuccess(null, 'Producto actualizado correctamente');
-
 } catch (Throwable $e) {
     jsonError('Error al actualizar producto', 500, $e->getMessage());
 }

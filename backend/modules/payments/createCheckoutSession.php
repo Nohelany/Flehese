@@ -1,5 +1,11 @@
 <?php
+/**
+ * [CAMBIO] Crea una sesión de Stripe Checkout para pagar una cotización.
+ * Devuelve la URL de checkout y el session_id.
+ */
+
 require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../config/stripe.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -12,8 +18,6 @@ $customerEmail = trim($input['customer_email'] ?? '');
 if ($title === '' || $amount <= 0) {
     jsonError('Datos inválidos para crear la sesión de pago', 422);
 }
-
-$stripeSecretKey = 'AQUI_TU_SK_TEST';
 
 $successUrl = 'http://localhost/FLEHESE/templatemo_559_zay_shop/about.html?payment=success&session_id={CHECKOUT_SESSION_ID}';
 $cancelUrl  = 'http://localhost/FLEHESE/templatemo_559_zay_shop/about.html?payment=cancel';

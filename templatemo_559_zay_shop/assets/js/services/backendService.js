@@ -29,6 +29,18 @@
   }
 
   window.backendService = {
+    // Obtiene los pedidos registrados para mostrarlos en el panel admin
+getAdminOrders() {
+  return request(`${BASE_URL}/admin/orders/list.php`);
+},
+
+// Actualiza el estado de un pedido desde el panel admin
+updateAdminOrderStatus(payload) {
+  return request(`${BASE_URL}/admin/orders/updateStatus.php`, {
+    method: "POST",
+    body: JSON.stringify(payload)
+  });
+},
     getAdminPayments() {
   return request(`${BASE_URL}/admin/payments/list.php`);
     },
@@ -109,6 +121,7 @@
       });
     },
 
+   // Actualiza la información completa de un producto
     updateAdminProduct(payload) {
       return request(`${BASE_URL}/admin/products/update.php`, {
         method: "POST",
