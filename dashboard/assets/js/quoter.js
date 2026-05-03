@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
           `;
         }
 
-        window.history.replaceState({}, document.title, "about.html");
+        window.history.replaceState({}, document.title, "quoter.html");
       } catch (error) {
         alert(error.message || "No se pudo confirmar el pago");
       }
@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
         `;
       }
 
-      window.history.replaceState({}, document.title, "about.html");
+      window.history.replaceState({}, document.title, "quoter.html");
     }
   }
 

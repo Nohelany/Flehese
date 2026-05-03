@@ -19,8 +19,8 @@ if ($title === '' || $amount <= 0) {
     jsonError('Datos inválidos para crear la sesión de pago', 422);
 }
 
-$successUrl = 'http://localhost/FLEHESE/dashboard/about.html?payment=success&session_id={CHECKOUT_SESSION_ID}';
-$cancelUrl  = 'http://localhost/FLEHESE/dashboard/about.html?payment=cancel';
+$successUrl = 'http://localhost/FLEHESE/dashboard/quoter.html?payment=success&session_id={CHECKOUT_SESSION_ID}';
+$cancelUrl  = 'http://localhost/FLEHESE/dashboard/quoter.html?payment=cancel';
 
 $postFields = http_build_query([
     'mode' => 'payment',

@@ -32,9 +32,9 @@ $payload = [
         "email" => $customerEmail
     ],
     "back_urls" => [
-        "success" => "http://localhost/FLEHESE/dashboard/about.html?payment=success",
-        "failure" => "http://localhost/FLEHESE/dashboard/about.html?payment=failure",
-        "pending" => "http://localhost/FLEHESE/dashboard/about.html?payment=pending"
+        "success" => "http://localhost/FLEHESE/dashboard/quoter.html?payment=success",
+        "failure" => "http://localhost/FLEHESE/dashboard/quoter.html?payment=failure",
+        "pending" => "http://localhost/FLEHESE/dashboard/quoter.html?payment=pending"
     ],
     "auto_return" => "approved"
 ];
