@@ -30,7 +30,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
       });
     }
-
   } catch (error) {
     showToast("Tu sesión no es válida. Inicia sesión primero.", "error");
     setTimeout(() => {
@@ -48,11 +47,12 @@ function showToast(message, type = "success") {
     close: true,
     stopOnFocus: true,
     style: {
-      background: type === "success"
-        ? "linear-gradient(to right, #198754, #157347)"
-        : "linear-gradient(to right, #dc3545, #b02a37)",
-      borderRadius: "12px"
-    }
+      background:
+        type === "success"
+          ? "linear-gradient(to right, #198754, #157347)"
+          : "linear-gradient(to right, #dc3545, #b02a37)",
+      borderRadius: "12px",
+    },
   }).showToast();
 }
 
@@ -61,11 +61,12 @@ async function loadDashboard() {
     const result = await window.api.getAdminDashboard();
     const summary = result.data;
 
-    document.querySelector("#card-products").textContent = summary.active_products;
+    document.querySelector("#card-products").textContent =
+      summary.active_products;
     document.querySelector("#card-quotes").textContent = summary.quotes;
-    document.querySelector("#card-contacts").textContent = summary.unread_contacts;
+    document.querySelector("#card-contacts").textContent =
+      summary.unread_contacts;
     document.querySelector("#card-orders").textContent = summary.orders;
-    document.querySelector("#card-sales").textContent = `$${Number(summary.paid_sales_total || 0).toFixed(2)}`;
   } catch (error) {
     console.error(error);
   }
@@ -110,17 +111,19 @@ async function loadOrders() {
         try {
           const result = await window.api.updateAdminOrderStatus({
             id: Number(select.dataset.id),
-            order_status: select.value
+            order_status: select.value,
           });
 
           showToast(result.message || "Estado actualizado", "success");
           await loadOrders();
         } catch (error) {
-          showToast(error.message || "No se pudo actualizar el estado del pedido", "error");
+          showToast(
+            error.message || "No se pudo actualizar el estado del pedido",
+            "error",
+          );
         }
       });
     });
-
   } catch (error) {
     console.error(error);
   }
@@ -144,7 +147,7 @@ async function loadProducts() {
           <small class="text-muted">${product.description}</small>
         </td>
         <td>${product.category}</td>
-        <td>${product.subcategory}</td>
+        <td>${product.subcategory || "Sin subcategoría"}</td>
         <td>${product.stock}</td>
         <td>$${product.price.toFixed(2)}</td>
         <td>${product.is_active ? "Sí" : "No"}</td>
@@ -171,7 +174,7 @@ async function loadProducts() {
         try {
           const result = await window.api.updateProductStock({
             product_id: productId,
-            stock
+            stock,
           });
 
           showToast(result.message || "Stock actualizado", "success");
@@ -187,18 +190,20 @@ async function loadProducts() {
         try {
           const result = await window.api.toggleAdminProduct({
             id: Number(button.dataset.productId),
-            is_active: Number(button.dataset.active)
+            is_active: Number(button.dataset.active),
           });
 
           showToast(result.message, "success");
           await loadDashboard();
           await loadProducts();
         } catch (error) {
-          showToast(error.message || "No se pudo cambiar el estado del producto", "error");
+          showToast(
+            error.message || "No se pudo cambiar el estado del producto",
+            "error",
+          );
         }
       });
     });
-
   } catch (error) {
     console.error(error);
   }
@@ -242,17 +247,19 @@ async function loadQuotes() {
         try {
           const result = await window.api.updateQuoteStatus({
             id: Number(select.dataset.id),
-            status: select.value
+            status: select.value,
           });
 
           showToast(result.message, "success");
           await loadQuotes();
         } catch (error) {
-          showToast(error.message || "No se pudo cambiar el estado de la cotización", "error");
+          showToast(
+            error.message || "No se pudo cambiar el estado de la cotización",
+            "error",
+          );
         }
       });
     });
-
   } catch (error) {
     console.error(error);
   }
@@ -301,14 +308,17 @@ async function loadContacts() {
         try {
           const result = await window.api.markAdminContactRead({
             id: Number(button.dataset.id),
-            is_read: Number(button.dataset.read)
+            is_read: Number(button.dataset.read),
           });
 
           showToast(result.message, "success");
           await loadDashboard();
           await loadContacts();
         } catch (error) {
-          showToast(error.message || "No se pudo actualizar el mensaje", "error");
+          showToast(
+            error.message || "No se pudo actualizar el mensaje",
+            "error",
+          );
         }
       });
     });
@@ -317,7 +327,7 @@ async function loadContacts() {
       button.addEventListener("click", async () => {
         try {
           const result = await window.api.deleteAdminContact({
-            id: Number(button.dataset.id)
+            id: Number(button.dataset.id),
           });
 
           showToast(result.message, "success");
@@ -328,7 +338,6 @@ async function loadContacts() {
         }
       });
     });
-
   } catch (error) {
     console.error(error);
   }
@@ -368,6 +377,20 @@ async function loadPayments() {
 function setupCreateProductForm() {
   const form = document.querySelector("#create-product-form");
   if (!form) return;
+
+  const categorySelect = form.querySelector('[name="category"]');
+  const subcategorySelect = form.querySelector('[name="subcategory"]');
+
+  if (categorySelect && subcategorySelect) {
+    categorySelect.addEventListener("change", () => {
+      if (categorySelect.value === "herramientas") {
+        subcategorySelect.value = "";
+        subcategorySelect.disabled = true;
+      } else {
+        subcategorySelect.disabled = false;
+      }
+    });
+  }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();

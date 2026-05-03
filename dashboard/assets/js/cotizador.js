@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   async function fetchStripeSession(sessionId) {
     const response = await fetch(
-      `${window.location.origin}/FLEHESE/backend/modules/payments/getCheckoutSession.php?session_id=${encodeURIComponent(sessionId)}`
+      `${window.location.origin}/FLEHESE/backend/modules/payments/getCheckoutSession.php?session_id=${encodeURIComponent(sessionId)}`,
     );
 
     const data = await response.json();
@@ -31,10 +31,10 @@ document.addEventListener("DOMContentLoaded", function () {
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify(payload)
-      }
+        body: JSON.stringify(payload),
+      },
     );
 
     const data = await response.json();
@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
           amount: session.amount_total,
           currency: session.currency,
           payment_status: session.payment_status,
-          payment_intent_id: session.payment_intent_id
+          payment_intent_id: session.payment_intent_id,
         });
 
         if (summary) {
@@ -119,17 +119,17 @@ document.addEventListener("DOMContentLoaded", function () {
   function getBasePrice(product, steel, saleType) {
     const prices = {
       fleje: {
-        "430": { pieza: 120, kg: 95 },
-        "304": { pieza: 150, kg: 120 },
-        "201": { pieza: 110, kg: 85 },
-        "316": { pieza: 180, kg: 145 }
+        430: { pieza: 120, kg: 95 },
+        304: { pieza: 150, kg: 120 },
+        201: { pieza: 110, kg: 85 },
+        316: { pieza: 180, kg: 145 },
       },
       hebilla: {
-        "430": { pieza: 18, kg: 140 },
-        "304": { pieza: 22, kg: 170 },
-        "201": { pieza: 16, kg: 130 },
-        "316": { pieza: 28, kg: 210 }
-      }
+        430: { pieza: 18, kg: 140 },
+        304: { pieza: 22, kg: 170 },
+        201: { pieza: 16, kg: 130 },
+        316: { pieza: 28, kg: 210 },
+      },
     };
 
     return prices[product]?.[steel]?.[saleType] || 0;
@@ -137,17 +137,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function calculateQuote() {
     const name = document.getElementById("customer-name")?.value?.trim() || "";
-    const email = document.getElementById("customer-email")?.value?.trim() || "";
-    const phone = document.getElementById("customer-phone")?.value?.trim() || "";
+    const email =
+      document.getElementById("customer-email")?.value?.trim() || "";
+    const phone =
+      document.getElementById("customer-phone")?.value?.trim() || "";
     const product = document.getElementById("product-type")?.value || "";
     const steel = document.getElementById("steel-type")?.value || "";
     const caliber = document.getElementById("caliber")?.value?.trim() || "";
     const measure = document.getElementById("measure")?.value?.trim() || "";
     const saleType = document.getElementById("sale-type")?.value || "";
-    const quantity = parseFloat(document.getElementById("quantity")?.value || 0);
+    const quantity = parseFloat(
+      document.getElementById("quantity")?.value || 0,
+    );
     const notes = document.getElementById("notes")?.value?.trim() || "";
 
-    if (!name || !email || !product || !steel || !measure || !saleType || !quantity) {
+    if (
+      !name ||
+      !email ||
+      !product ||
+      !steel ||
+      !measure ||
+      !saleType ||
+      !quantity
+    ) {
       alert("Por favor completa todos los campos obligatorios.");
       return null;
     }
@@ -177,7 +189,7 @@ document.addEventListener("DOMContentLoaded", function () {
       subtotal,
       iva,
       total,
-      date: new Date().toLocaleDateString()
+      date: new Date().toLocaleDateString(),
     };
 
     if (estimatedTotalInput) {
@@ -225,13 +237,17 @@ document.addEventListener("DOMContentLoaded", function () {
           <p class="mb-0 quote-total"><strong>Total:</strong> $${quote.total.toFixed(2)}</p>
         </div>
 
-        ${quote.notes ? `
+        ${
+          quote.notes
+            ? `
           <div class="quote-divider"></div>
           <div>
             <h5 class="summary-title mb-2">Notas</h5>
             <p class="mb-0">${quote.notes}</p>
           </div>
-        ` : ""}
+        `
+            : ""
+        }
       </div>
     `;
   }
@@ -271,61 +287,223 @@ document.addEventListener("DOMContentLoaded", function () {
         <p><strong>IVA:</strong> $${quote.iva.toFixed(2)}</p>
         <p style="font-size: 20px; color:#198754;"><strong>Total:</strong> $${quote.total.toFixed(2)}</p>
 
-        ${quote.notes ? `
+        ${
+          quote.notes
+            ? `
           <h4 style="margin:20px 0 10px;">Notas</h4>
           <p>${quote.notes}</p>
-        ` : ""}
+        `
+            : ""
+        }
       </div>
     `;
   }
 
   function downloadPdf(quote) {
     const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
+    const doc = new jsPDF("p", "mm", "a4");
+
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+
+    const blue = [38, 91, 148];
+    const darkBlue = [24, 52, 89];
+    const dark = [35, 35, 35];
+    const gray = [100, 100, 100];
+    const lightBlue = [239, 245, 252];
+    const lightGray = [248, 249, 250];
+    const borderGray = [220, 224, 230];
+
+    const money = (value) => `$${Number(value || 0).toFixed(2)}`;
+    const saleTypeLabel =
+      quote.saleType === "pieza" ? "Por piezas" : "Por kilogramos";
+
+    function sectionTitle(title, x, y) {
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.setTextColor(...darkBlue);
+      doc.text(title, x, y);
+
+      doc.setDrawColor(...blue);
+      doc.setLineWidth(0.6);
+      doc.line(x, y + 3, x + 45, y + 3);
+    }
+
+    function clientField(label, value, x, y) {
+      doc.setFontSize(9);
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor(...dark);
+      doc.text(label, x, y);
+
+      doc.setFont("helvetica", "normal");
+      doc.setTextColor(...gray);
+      doc.text(String(value || "No capturado"), x + 25, y);
+    }
+
+    function productRow(label, value, x, y, width, isAlt = false) {
+      if (isAlt) {
+        doc.setFillColor(...lightGray);
+        doc.rect(x, y - 6, width, 10, "F");
+      }
+
+      doc.setFontSize(9.5);
+      doc.setFont("helvetica", "bold");
+      doc.setTextColor(...dark);
+      doc.text(label, x + 4, y);
+
+      doc.setFont("helvetica", "normal");
+      doc.setTextColor(...gray);
+      doc.text(String(value || "No aplica"), x + 62, y);
+    }
+
+    // Fondo
+    doc.setFillColor(255, 255, 255);
+    doc.rect(0, 0, pageWidth, pageHeight, "F");
+
+    // Franja superior
+    doc.setFillColor(...lightBlue);
+    doc.rect(0, 0, pageWidth, 42, "F");
+
+    doc.setDrawColor(...blue);
+    doc.setLineWidth(1.2);
+    doc.line(0, 42, pageWidth, 42);
+
+    // Logo / marca
+    try {
+      doc.addImage(
+        "assets/img/flehese-logo-completo.png",
+        "PNG",
+        16,
+        8,
+        86,
+        28,
+      );
+    } catch (error) {
+      // Si falla la imagen, no truena el PDF
+    }
 
     doc.setFont("helvetica", "bold");
     doc.setFontSize(18);
-    doc.text("Cotización FLEHESE", 20, 20);
+    doc.setTextColor(...darkBlue);
+    doc.text("Cotización", pageWidth - 16, 17, { align: "right" });
 
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(11);
-    doc.text(`Fecha: ${quote.date}`, 20, 32);
-    doc.text(`Nombre: ${quote.name}`, 20, 40);
-    doc.text(`Correo: ${quote.email}`, 20, 48);
-    doc.text(`Teléfono: ${quote.phone || "No capturado"}`, 20, 56);
+    doc.setFontSize(9);
+    doc.setTextColor(...gray);
+    doc.text(`Fecha: ${quote.date}`, pageWidth - 16, 25, { align: "right" });
+
+    // Datos del cliente
+    sectionTitle("Datos del cliente", 16, 58);
+
+    doc.setDrawColor(...borderGray);
+    doc.setFillColor(255, 255, 255);
+    doc.roundedRect(16, 66, pageWidth - 32, 32, 3, 3, "S");
+
+    clientField("Nombre:", quote.name, 22, 77);
+    clientField("Correo:", quote.email, 22, 86);
+    clientField("Teléfono:", quote.phone || "No capturado", 22, 95);
+
+    // Detalle del producto
+    sectionTitle("Detalle del producto", 16, 116);
+
+    const tableX = 16;
+    const tableY = 130;
+    const tableW = pageWidth - 32;
+
+    doc.setDrawColor(...borderGray);
+    doc.roundedRect(tableX, tableY - 6, tableW, 76, 3, 3, "S");
+
+    productRow("Producto", quote.product, tableX, tableY + 2, tableW, true);
+    productRow("Tipo de acero", quote.steel, tableX, tableY + 12, tableW);
+    productRow("Calibre", quote.caliber, tableX, tableY + 22, tableW, true);
+    productRow("Medida", quote.measure, tableX, tableY + 32, tableW);
+    productRow(
+      "Tipo de venta",
+      saleTypeLabel,
+      tableX,
+      tableY + 42,
+      tableW,
+      true,
+    );
+    productRow("Cantidad", quote.quantity, tableX, tableY + 52, tableW);
+    productRow(
+      "Precio unitario",
+      money(quote.basePrice),
+      tableX,
+      tableY + 62,
+      tableW,
+      true,
+    );
+
+    // Totales bien separados
+    const totalsX = pageWidth - 82;
+    const totalsY = 220;
+    const totalsW = 66;
+    const totalsH = 42;
+
+    doc.setFillColor(...lightBlue);
+    doc.setDrawColor(...borderGray);
+    doc.roundedRect(totalsX, totalsY, totalsW, totalsH, 3, 3, "FD");
+
+    doc.setFontSize(10);
+    doc.setFont("helvetica", "normal");
+    doc.setTextColor(...gray);
+
+    doc.text("Subtotal", totalsX + 6, totalsY + 12);
+    doc.text(money(quote.subtotal), totalsX + totalsW - 6, totalsY + 12, {
+      align: "right",
+    });
+
+    doc.text("IVA 16%", totalsX + 6, totalsY + 23);
+    doc.text(money(quote.iva), totalsX + totalsW - 6, totalsY + 23, {
+      align: "right",
+    });
+
+    doc.setDrawColor(...borderGray);
+    doc.line(totalsX + 6, totalsY + 28, totalsX + totalsW - 6, totalsY + 28);
 
     doc.setFont("helvetica", "bold");
-    doc.text("Detalle del producto", 20, 72);
+    doc.setFontSize(13);
+    doc.setTextColor(...darkBlue);
+    doc.text("Total", totalsX + 6, totalsY + 37);
+    doc.text(money(quote.total), totalsX + totalsW - 6, totalsY + 37, {
+      align: "right",
+    });
+
+    // Notas, separadas del total
+    sectionTitle("Notas", 16, 215);
+
+    doc.setDrawColor(...borderGray);
+    doc.roundedRect(16, 223, 110, 39, 3, 3, "S");
 
     doc.setFont("helvetica", "normal");
-    doc.text(`Producto: ${quote.product}`, 20, 82);
-    doc.text(`Tipo de acero: ${quote.steel}`, 20, 90);
-    doc.text(`Calibre: ${quote.caliber}`, 20, 98);
-    doc.text(`Medida: ${quote.measure}`, 20, 106);
-    doc.text(`Tipo de venta: ${quote.saleType === "pieza" ? "Por piezas" : "Por kilogramos"}`, 20, 114);
-    doc.text(`Cantidad: ${quote.quantity}`, 20, 122);
-    doc.text(`Precio unitario: $${quote.basePrice.toFixed(2)}`, 20, 130);
+    doc.setFontSize(9);
+    doc.setTextColor(...gray);
+
+    const notesText = quote.notes ? quote.notes : "Sin notas adicionales.";
+    const splitNotes = doc.splitTextToSize(notesText, 98);
+    doc.text(splitNotes, 22, 234);
+
+    // Aviso inferior
+    doc.setFillColor(...lightGray);
+    doc.roundedRect(16, 264, pageWidth - 32, 14, 2, 2, "F");
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7.8);
+    doc.setTextColor(...gray);
+    doc.text(
+      "Esta cotización es estimada, no incluye envío del producto y puede estar sujeta a cambios según disponibilidad, medidas y condiciones finales de venta.",
+      20,
+      272,
+      { maxWidth: pageWidth - 48 },
+    );
 
     doc.setFont("helvetica", "bold");
-    doc.text("Totales", 20, 146);
-
-    doc.setFont("helvetica", "normal");
-    doc.text(`Subtotal: $${quote.subtotal.toFixed(2)}`, 20, 156);
-    doc.text(`IVA: $${quote.iva.toFixed(2)}`, 20, 164);
-    doc.text(`Total: $${quote.total.toFixed(2)}`, 20, 172);
-
-    if (quote.notes) {
-      doc.setFont("helvetica", "bold");
-      doc.text("Notas", 20, 188);
-
-      doc.setFont("helvetica", "normal");
-      const splitNotes = doc.splitTextToSize(quote.notes, 170);
-      doc.text(splitNotes, 20, 196);
-    }
+    doc.setTextColor(...darkBlue);
+    doc.text("FLEHESE", pageWidth - 16, 288, { align: "right" });
 
     doc.save("cotizacion-flehese.pdf");
   }
-
   if (calculateBtn) {
     calculateBtn.addEventListener("click", function () {
       const quote = calculateQuote();
@@ -353,22 +531,27 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!quote) return;
 
       try {
-        const response = await fetch(`${window.location.origin}/FLEHESE/backend/modules/payments/createCheckoutSession.php`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
+        const response = await fetch(
+          `${window.location.origin}/FLEHESE/backend/modules/payments/createCheckoutSession.php`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              title: `Cotización FLEHESE - ${quote.product}`,
+              amount: Number(quote.total.toFixed(2)),
+              customer_email: quote.email,
+            }),
           },
-          body: JSON.stringify({
-            title: `Cotización FLEHESE - ${quote.product}`,
-            amount: Number(quote.total.toFixed(2)),
-            customer_email: quote.email
-          })
-        });
+        );
 
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-          throw new Error(data.message || "No se pudo iniciar el pago con Stripe");
+          throw new Error(
+            data.message || "No se pudo iniciar el pago con Stripe",
+          );
         }
 
         window.location.href = data.data.checkout_url;

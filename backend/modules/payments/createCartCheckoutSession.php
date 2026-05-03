@@ -16,8 +16,8 @@ if (!is_array($items) || count($items) === 0) {
     jsonError('No hay productos en el carrito', 422);
 }
 
-$successUrl = 'http://localhost/FLEHESE/templatemo_559_zay_shop/cart.html?payment=success&session_id={CHECKOUT_SESSION_ID}';
-$cancelUrl  = 'http://localhost/FLEHESE/templatemo_559_zay_shop/cart.html?payment=cancel';
+$successUrl = 'http://localhost/FLEHESE/dashboard/cart.html?payment=success&session_id={CHECKOUT_SESSION_ID}';
+$cancelUrl  = 'http://localhost/FLEHESE/dashboard/cart.html?payment=cancel';
 
 $params = [
     'mode' => 'payment',

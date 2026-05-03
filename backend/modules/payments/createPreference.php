@@ -32,9 +32,9 @@ $payload = [
         "email" => $customerEmail
     ],
     "back_urls" => [
-        "success" => "http://localhost/FLEHESE/templatemo_559_zay_shop/about.html?payment=success",
-        "failure" => "http://localhost/FLEHESE/templatemo_559_zay_shop/about.html?payment=failure",
-        "pending" => "http://localhost/FLEHESE/templatemo_559_zay_shop/about.html?payment=pending"
+        "success" => "http://localhost/FLEHESE/dashboard/about.html?payment=success",
+        "failure" => "http://localhost/FLEHESE/dashboard/about.html?payment=failure",
+        "pending" => "http://localhost/FLEHESE/dashboard/about.html?payment=pending"
     ],
     "auto_return" => "approved"
 ];
