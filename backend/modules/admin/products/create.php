@@ -33,7 +33,7 @@ try {
 
     $newFileName = 'product_' . time() . '_' . rand(1000, 9999) . '.' . $extension;
 
-    $uploadDir = __DIR__ . '/../../../../templatemo_559_zay_shop/assets/img/uploads/';
+    $uploadDir = __DIR__ . '/../../../../dashboard/assets/img/uploads/';
     if (!is_dir($uploadDir)) {
         mkdir($uploadDir, 0777, true);
     }
