@@ -67,8 +67,6 @@ async function loadDashboard() {
     document.querySelector("#card-contacts").textContent =
       summary.unread_contacts;
     document.querySelector("#card-orders").textContent = summary.orders;
-    document.querySelector("#card-sales").textContent =
-      `$${Number(summary.paid_sales_total || 0).toFixed(2)}`;
   } catch (error) {
     console.error(error);
   }
