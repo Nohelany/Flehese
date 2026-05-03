@@ -14,7 +14,7 @@ try {
     $price = isset($_POST['price']) ? (float)$_POST['price'] : 0;
     $cost = isset($_POST['cost']) ? (float)$_POST['cost'] : 0;
 
-    if ($name === '' || $description === '' || $category === '' || $subcategory === '') {
+    if ($name === '' || $description === '' || $category === '') {
         jsonError('Faltan campos obligatorios del producto', 422);
     }
 
