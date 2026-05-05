@@ -86,8 +86,8 @@ async function loadOrders() {
 
       row.innerHTML = `
         <td>${order.id}</td>
-        <td>${order.customer_name || ""}</td>
-        <td>${order.customer_email || ""}</td>
+        <td>${order.full_name || ""}</td>
+        <td>${order.email || ""}</td>
         <td>$${Number(order.total || 0).toFixed(2)}</td>
         <td>${order.payment_status}</td>
         <td>${order.order_status}</td>
@@ -111,21 +111,19 @@ async function loadOrders() {
         try {
           const result = await window.api.updateAdminOrderStatus({
             id: Number(select.dataset.id),
-            order_status: select.value,
+            order_status: select.value
           });
 
           showToast(result.message || "Estado actualizado", "success");
           await loadOrders();
         } catch (error) {
-          showToast(
-            error.message || "No se pudo actualizar el estado del pedido",
-            "error",
-          );
+          showToast(error.message || "No se pudo actualizar el estado del pedido", "error");
         }
       });
     });
+
   } catch (error) {
-    console.error(error);
+    console.error("Error cargando pedidos:", error);
   }
 }
 async function loadProducts() {

@@ -1,7 +1,7 @@
 <?php
 /**
  * [CAMBIO] Crea un pedido real a partir del carrito después del pago exitoso.
- * Guarda el encabezado del pedido en orders y sus productos en order_items.
+ * Adaptado a la estructura real de las tablas orders y order_items.
  */
 
 require_once __DIR__ . '/../../config/db.php';
@@ -11,77 +11,105 @@ header('Content-Type: application/json; charset=utf-8');
 
 $input = json_decode(file_get_contents('php://input'), true);
 
-$customerName = trim($input['customer_name'] ?? '');
-$customerEmail = trim($input['customer_email'] ?? '');
+$fullName = trim($input['full_name'] ?? 'Cliente FLEHESE');
+$email = trim($input['email'] ?? '');
+$phone = trim($input['phone'] ?? '');
+$address = trim($input['address'] ?? 'No especificada');
+$subtotal = isset($input['subtotal']) ? (float)$input['subtotal'] : 0;
 $total = isset($input['total']) ? (float)$input['total'] : 0;
 $paymentStatus = trim($input['payment_status'] ?? 'paid');
-$orderStatus = trim($input['order_status'] ?? 'paid');
+$orderStatus = trim($input['order_status'] ?? 'new');
 $stripeSessionId = trim($input['stripe_session_id'] ?? '');
 $items = $input['items'] ?? [];
 
-if ($total <= 0 || $stripeSessionId === '' || !is_array($items) || count($items) === 0) {
+if ($email === '' || $total <= 0 || $stripeSessionId === '' || !is_array($items) || count($items) === 0) {
     jsonError('Datos inválidos para crear el pedido', 422);
 }
 
 try {
     $pdo->beginTransaction();
 
-    // Evitar duplicados si Stripe regresa dos veces
-    $checkStmt = $pdo->prepare("SELECT id FROM orders WHERE stripe_session_id = :stripe_session_id LIMIT 1");
-    $checkStmt->execute(['stripe_session_id' => $stripeSessionId]);
-    $existingOrder = $checkStmt->fetch();
+    // Evita duplicar pedido si Stripe regresa dos veces
+    $existingPaymentStmt = $pdo->prepare("
+        SELECT source_id
+        FROM payments
+        WHERE stripe_session_id = :stripe_session_id
+          AND source_type = 'cart'
+        LIMIT 1
+    ");
+    $existingPaymentStmt->execute([
+        'stripe_session_id' => $stripeSessionId
+    ]);
+    $existingPayment = $existingPaymentStmt->fetch();
 
-    if ($existingOrder) {
+    if ($existingPayment && !empty($existingPayment['source_id'])) {
         $pdo->commit();
+
         jsonSuccess([
-            'order_id' => (int)$existingOrder['id']
+            'order_id' => (int)$existingPayment['source_id']
         ], 'El pedido ya existía previamente');
     }
 
     $orderSql = "INSERT INTO orders
-                (customer_name, customer_email, total, payment_status, order_status, stripe_session_id)
+                (full_name, email, phone, address, subtotal, total, payment_status, order_status, created_at)
                 VALUES
-                (:customer_name, :customer_email, :total, :payment_status, :order_status, :stripe_session_id)";
+                (:full_name, :email, :phone, :address, :subtotal, :total, :payment_status, :order_status, NOW())";
 
     $orderStmt = $pdo->prepare($orderSql);
     $orderStmt->execute([
-        'customer_name' => $customerName !== '' ? $customerName : null,
-        'customer_email' => $customerEmail !== '' ? $customerEmail : null,
+        'full_name' => $fullName,
+        'email' => $email,
+        'phone' => $phone !== '' ? $phone : null,
+        'address' => $address,
+        'subtotal' => $subtotal > 0 ? $subtotal : $total,
         'total' => $total,
         'payment_status' => $paymentStatus,
-        'order_status' => $orderStatus,
-        'stripe_session_id' => $stripeSessionId
+        'order_status' => $orderStatus
     ]);
 
     $orderId = (int)$pdo->lastInsertId();
 
     $itemSql = "INSERT INTO order_items
-               (order_id, product_id, product_name, unit_price, quantity, subtotal)
+               (order_id, product_id, product_name, quantity, unit_price, unit_cost, subtotal)
                VALUES
-               (:order_id, :product_id, :product_name, :unit_price, :quantity, :subtotal)";
+               (:order_id, :product_id, :product_name, :quantity, :unit_price, :unit_cost, :subtotal)";
 
     $itemStmt = $pdo->prepare($itemSql);
 
     foreach ($items as $item) {
-        $productId = isset($item['id']) ? (int)$item['id'] : null;
+        $productId = isset($item['id']) ? (int)$item['id'] : 0;
         $productName = trim($item['name'] ?? '');
-        $unitPrice = isset($item['price']) ? (float)$item['price'] : 0;
         $quantity = isset($item['quantity']) ? (int)$item['quantity'] : 1;
-        $subtotal = $unitPrice * $quantity;
+        $unitPrice = isset($item['price']) ? (float)$item['price'] : 0;
+        $unitCost = isset($item['cost']) ? (float)$item['cost'] : 0;
+        $itemSubtotal = $unitPrice * $quantity;
 
-        if ($productName === '' || $unitPrice <= 0 || $quantity <= 0) {
+        if ($productId <= 0 || $productName === '' || $quantity <= 0 || $unitPrice <= 0) {
             continue;
         }
 
         $itemStmt->execute([
             'order_id' => $orderId,
-            'product_id' => $productId > 0 ? $productId : null,
+            'product_id' => $productId,
             'product_name' => $productName,
-            'unit_price' => $unitPrice,
             'quantity' => $quantity,
-            'subtotal' => $subtotal
+            'unit_price' => $unitPrice,
+            'unit_cost' => $unitCost,
+            'subtotal' => $itemSubtotal
         ]);
     }
+
+    // Relaciona el pago ya guardado con el pedido real
+    $updatePaymentStmt = $pdo->prepare("
+        UPDATE payments
+        SET source_id = :source_id
+        WHERE stripe_session_id = :stripe_session_id
+          AND source_type = 'cart'
+    ");
+    $updatePaymentStmt->execute([
+        'source_id' => $orderId,
+        'stripe_session_id' => $stripeSessionId
+    ]);
 
     $pdo->commit();
 

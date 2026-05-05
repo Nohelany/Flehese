@@ -107,8 +107,11 @@ document.addEventListener("DOMContentLoaded", () => {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          customer_name: "",
-          customer_email: session.customer_email,
+          full_name: "Cliente FLEHESE",
+          email: session.customer_email,
+          phone: "",
+          address: "No especificada",
+          subtotal: session.amount_total,
           total: session.amount_total,
           payment_status: session.payment_status,
           order_status: "paid",

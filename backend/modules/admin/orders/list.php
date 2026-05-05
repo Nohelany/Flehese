@@ -1,6 +1,7 @@
 <?php
 /**
  * [CAMBIO] Devuelve los pedidos registrados para mostrarlos en el panel admin.
+ * Adaptado a la estructura real de la tabla orders.
  */
 
 require_once __DIR__ . '/../../../config/db.php';
@@ -10,7 +11,7 @@ require_once __DIR__ . '/../../../helpers/auth.php';
 requireAdminSession();
 
 try {
-    $sql = "SELECT id, customer_name, customer_email, total, payment_status, order_status, stripe_session_id, created_at
+    $sql = "SELECT id, full_name, email, phone, address, subtotal, total, payment_status, order_status, created_at
             FROM orders
             ORDER BY created_at DESC";
 
@@ -18,6 +19,7 @@ try {
     $orders = $stmt->fetchAll();
 
     foreach ($orders as &$order) {
+        $order['subtotal'] = (float)$order['subtotal'];
         $order['total'] = (float)$order['total'];
     }
 
